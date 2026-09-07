@@ -12,6 +12,7 @@ import SubscriptionModal from './components/SubscriptionModal.jsx';
 import ProgressDashboard from './components/ProgressDashboard.jsx';
 import EnterprisePanel from './components/EnterprisePanel.jsx';
 import { useLanguage } from './hooks/useLanguage.js';
+import { getApiBaseUrl } from './config/apiBase.js';
 
 const DIFFICULTY_OPTIONS = [
   { id: 'beginner', label: 'Beginner', labelKo: '초급', desc: '기초 개념부터 차근차근', emoji: '🌱' },
@@ -165,7 +166,7 @@ export default function EnhancedPronunciationMasterApp() {
 
   useEffect(() => {
     if (!user) return;
-    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/i18n/curriculum/${locale}`)
+    fetch(`${getApiBaseUrl()}/api/i18n/curriculum/${locale}`)
       .then(r => r.json())
       .then(data => { if (data.greeting) setRegionalGreeting(data.greeting); })
       .catch(() => setRegionalGreeting(''));

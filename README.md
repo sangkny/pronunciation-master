@@ -26,6 +26,21 @@ docker compose up -d --build
 | Redis | localhost:6379 |
 | LMStudio | http://localhost:1234 (호스트) |
 
+### 📱 스마트폰에서 확인 (같은 Wi-Fi)
+
+```powershell
+docker compose up -d --build
+powershell -ExecutionPolicy Bypass -File scripts/setup-smartphone-access.ps1 -OpenFirewall
+```
+
+| 방법 | URL |
+|------|-----|
+| **Web PWA** (브라우저) | `http://<PC-LAN-IP>:5173` |
+| **Expo Go** (네이티브) | `cd mobile && npm run start:lan` |
+| **API 헬스체크** | `http://<PC-LAN-IP>:5000/api/health` |
+
+상세: [docs/SMARTPHONE_ACCESS.md](./docs/SMARTPHONE_ACCESS.md) · 포트: [PORT-ALLOCATION.md](./PORT-ALLOCATION.md)
+
 ## 📁 구조
 
 ```
@@ -90,6 +105,8 @@ helm install pronunciation-master ./helm \
 | [PHASE11_ROADMAP.md](./PHASE11_ROADMAP.md) | Phase 11–15 로드맵 |
 | [book/README.md](./book/README.md) | Book Ch0–13 |
 | [KUBERNETES_DEPLOYMENT.md](./KUBERNETES_DEPLOYMENT.md) | K8s 배포 |
+| [docs/SMARTPHONE_ACCESS.md](./docs/SMARTPHONE_ACCESS.md) | 스마트폰 LAN 접속 |
+| [PORT-ALLOCATION.md](./PORT-ALLOCATION.md) | 전체 포트 배정표 |
 | [PROMETHEUS_GRAFANA_MONITORING.md](./PROMETHEUS_GRAFANA_MONITORING.md) | 모니터링 |
 
 ## 🧪 테스트

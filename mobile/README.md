@@ -21,14 +21,27 @@
 cd ../
 docker compose up -d
 
+# Smartphone: auto-configure LAN IP → mobile/.env
+powershell -ExecutionPolicy Bypass -File scripts/setup-smartphone-access.ps1
+# or: bash scripts/setup-smartphone-access.sh
+
 cd mobile
 npm install
-cp .env.example .env
-# Edit EXPO_PUBLIC_API_URL for your device/emulator
+cp .env.example .env   # or use script-generated .env
 
-npx expo start
-# Press a (Android) or i (iOS) or scan QR with Expo Go
+npm run start:lan      # physical device (Expo Go QR)
+# npm run start:tunnel # if LAN blocked
 ```
+
+## Smartphone Access
+
+See **[docs/SMARTPHONE_ACCESS.md](../docs/SMARTPHONE_ACCESS.md)** for full guide.
+
+| Method | URL / Command |
+|--------|---------------|
+| **Web PWA** (phone browser) | `http://<LAN-IP>:5173` |
+| **Expo Go** (native app) | `npm run start:lan` + QR scan |
+| **Backend health** | `http://<LAN-IP>:5000/api/health` |
 
 ## API URL by Environment
 
@@ -36,7 +49,7 @@ npx expo start
 |-------------|---------------------|
 | iOS Simulator | `http://localhost:5000` |
 | Android Emulator | `http://10.0.2.2:5000` |
-| Physical device | `http://<LAN-IP>:5000` |
+| Physical device | `http://<LAN-IP>:5000` (use setup script) |
 
 ## Project Structure
 
@@ -114,7 +127,7 @@ bash ../scripts/test-phase11.sh
 | 11-1 | ✅ Expo + Navigation + Native Audio screen |
 | 11-2 | ✅ Recording UX + WAV 16kHz |
 | 11-3 | ✅ Zustand + Axios interceptors |
-| 11-4 | 🔲 WatermelonDB offline |
+| 11-4 | ✅ WatermelonDB offline |
 | 11-5 | 🔲 FCM push |
 | 11-6 | 🔲 App Store / Play Store |
 

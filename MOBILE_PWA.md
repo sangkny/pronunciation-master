@@ -16,12 +16,18 @@
 - **API**: Network First, 실패 시 캐시 폴백
 - **Ontology**: `/api/ontology/domains` — 오프라인 캐시
 
-## 설치 방법
+## 스마트폰 설치 (LAN)
 
-1. Chrome/Edge 모바일 → `http://localhost:5173`
-2. 메뉴 → "홈 화면에 추가"
-3. 앱 아이콘으로 실행
+1. PC: `docker compose up -d --build`
+2. PC: `powershell -File scripts/setup-smartphone-access.ps1` → LAN IP 확인
+3. 스마트폰 Chrome/Safari → `http://<PC-LAN-IP>:5173`
+4. 메뉴 → **홈 화면에 추가**
+5. 앱 아이콘으로 실행
+
+> Frontend는 `VITE_USE_RELATIVE_API=true`로 `/api` 프록시를 사용하므로 스마트폰에서 `localhost` 문제 없음.
+
+상세: [docs/SMARTPHONE_ACCESS.md](./docs/SMARTPHONE_ACCESS.md)
 
 ---
 
-Generated: 2026-07-12 | Phase 5 Part 1
+Generated: 2026-09-07 | Phase 11 + PWA LAN Access

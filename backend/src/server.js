@@ -102,7 +102,7 @@ async function startServer() {
     res.status(500).json({ success: false, error: 'Internal server error' });
   });
 
-  app.listen(PORT, async () => {
+  app.listen(PORT, '0.0.0.0', async () => {
     console.log(`Server running on port ${PORT}`);
     try {
       const audioInfo = await gemma4NativeAudioService.getInfo();

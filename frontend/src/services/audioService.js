@@ -6,7 +6,9 @@
  * 4. Whisper STT (최후)
  */
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+import { getApiBaseUrl } from '../config/apiBase.js';
+
+const API_URL = getApiBaseUrl();
 const WEBGPU_ENABLED = import.meta.env.VITE_WEBGPU_ENABLED !== 'false';
 const CONFORMER_MODEL = 'Xenova/whisper-tiny.en';
 const TARGET_SAMPLE_RATE = 16000;

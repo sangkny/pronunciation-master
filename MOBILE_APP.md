@@ -2,50 +2,54 @@
 
 ## 개요
 
-`mobile/` 폴더에 Expo 기반 React Native 앱 스캐폴드가 있습니다.  
-Web 백엔드 API(`http://localhost:5000`)를 공유합니다.
+`mobile/` 폴더의 Expo React Native 앱. Web 백엔드 API(`:5000`)를 공유합니다.
 
-## 구조
-
-```
-mobile/
-├── App.js              # 네비게이션 루트
-├── app.json            # Expo 설정
-├── package.json
-└── src/
-    ├── services/api.js # JWT API 클라이언트
-    └── screens/
-        ├── LoginScreen.js
-        └── HomeScreen.js
-```
+**Phase 11:** Zustand · Axios · WatermelonDB 오프라인 · Gemma Native Audio 녹음 UX
 
 ## 실행 방법
 
 ```bash
+# 1. Backend
+docker compose up -d
+
+# 2. LAN IP → mobile/.env (실기기 필수)
+powershell -ExecutionPolicy Bypass -File scripts/setup-smartphone-access.ps1
+
+# 3. Expo
 cd mobile
 npm install
-npx expo start
+npm run start:lan    # 실기기 — Expo Go QR
+# npm run start:tunnel  # LAN 불가 시
 ```
-
-- **Android**: `a` 키 또는 Expo Go 앱
-- **iOS**: `i` 키 (Mac 필요)
-- API URL: `.env` 또는 `src/services/api.js`의 `API_URL` 수정
 
 ## 환경변수
 
 ```
-EXPO_PUBLIC_API_URL=http://YOUR_IP:5000
+EXPO_PUBLIC_API_URL=http://<PC-LAN-IP>:5000
 ```
 
-> 에뮬레이터/실기기에서는 `localhost` 대신 PC IP 주소 사용
+| 환경 | URL |
+|------|-----|
+| iOS Simulator | `http://localhost:5000` |
+| Android Emulator | `http://10.0.2.2:5000` |
+| **실기기** | `http://<LAN-IP>:5000` |
 
-## Phase 5 범위
+> `localhost`는 실기기에서 PC를 가리키지 않습니다. 반드시 LAN IP 사용.
 
-- ✅ 로그인/홈 스캐폴드
-- ✅ JWT 토큰 저장 (AsyncStorage)
-- ⏳ 발음 녹음 (expo-av) — Phase 5+
-- ⏳ 푸시 알림 (expo-notifications) — Phase 5+
+## Expo 포트 (PORT-ALLOCATION.md)
+
+| 포트 | 용도 |
+|------|------|
+| 8081 | Metro bundler |
+| 19000–19002 | Expo Dev Tools |
+
+Windows 방화벽: `setup-smartphone-access.ps1 -OpenFirewall`
+
+## 문서
+
+- [docs/SMARTPHONE_ACCESS.md](./docs/SMARTPHONE_ACCESS.md)
+- [mobile/README.md](./mobile/README.md)
 
 ---
 
-Generated: 2026-07-12 | Phase 5 Part 3
+Generated: 2026-09-07 | Phase 11 Mobile
