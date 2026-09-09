@@ -72,3 +72,20 @@ export async function analyzeNativeAudio(payload) {
 export async function getSubscriptionStatus() {
   return get('/api/subscription/status');
 }
+
+export async function getNotificationSettings() {
+  return get('/api/notifications/settings');
+}
+
+export async function updateNotificationSettings(payload) {
+  const { data } = await apiClient.put('/api/notifications/settings', payload);
+  return data;
+}
+
+export async function getNotificationStreak() {
+  return get('/api/notifications/streak');
+}
+
+export async function sendTestPush() {
+  return post('/api/notifications/send-test', {});
+}

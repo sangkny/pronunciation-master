@@ -29,10 +29,20 @@
         {
           "microphonePermission": "Allow Pronunciation Master to record your pronunciation."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#7c3aed",
+          "defaultChannel": "practice"
+        }
       ]
     ],
     "extra": {
-      "apiUrl": "http://localhost:5000"
+      "apiUrl": "http://localhost:5000",
+      "eas": {
+        "projectId": "pronunciation-master-dev"
+      }
     }
   }
 }

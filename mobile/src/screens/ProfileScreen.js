@@ -8,6 +8,7 @@ import { API_URL } from '../services/api';
 import { getLocalUserId } from '../services/localDbService';
 import { useSyncStats } from '../hooks/useOfflineData';
 import { syncData } from '../services/syncService';
+import * as notificationService from '../services/notificationService';
 import { colors, spacing } from '../constants/theme';
 
 export default function ProfileScreen({ navigation }) {
@@ -28,6 +29,9 @@ export default function ProfileScreen({ navigation }) {
   const [syncing, setSyncing] = useState(false);
   const [lastSync, setLastSync] = useState(null);
   const [syncMessage, setSyncMessage] = useState('');
+  const [pushSettings, setPushSettings] = useState(null);
+  const [pushLoading, setPushLoading] = useState(false);
+  const [pushMessage, setPushMessage] = useState('');
 
   useEffect(() => {
     audioService.getServerAudioInfo()
@@ -36,8 +40,30 @@ export default function ProfileScreen({ navigation }) {
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    if (!token) return;
+    notificationService.getNotificationSettings()
+      .then(setPushSettings)
+      .catch(() => setPushSettings(null));
+  }, [token]);
+
   const handleLogout = async () => {
     await logout();
+  };
+
+  const handleTestPush = async () => {
+    setPushLoading(true);
+    setPushMessage('');
+    try {
+      await notificationService.sendTestPush();
+      setPushMessage('테스트 푸시 전송됨 ✅');
+      const settings = await notificationService.getNotificationSettings();
+      setPushSettings(settings);
+    } catch (err) {
+      setPushMessage(err.message || '푸시 전송 실패');
+    } finally {
+      setPushLoading(false);
+    }
   };
 
   const handleSync = async () => {
@@ -89,6 +115,32 @@ export default function ProfileScreen({ navigation }) {
         <Text style={styles.cardRow}>
           Network: {isOnline ? '🟢 Online' : '🔴 Offline'}
         </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardLabel}>Push Notifications (FCM / Expo)</Text>
+        <Text style={styles.cardRow}>
+          Status: {pushSettings?.pushEnabled ? '✅ Registered' : '⏳ Not registered'}
+        </Text>
+        <Text style={styles.cardRow}>
+          Tokens: {pushSettings?.tokenCount ?? 0} · Platforms: {(pushSettings?.platforms || []).join(', ') || '—'}
+        </Text>
+        <Text style={styles.cardRow}>
+          Streak: 🔥 {pushSettings?.streak?.currentStreak ?? 0} days
+          {pushSettings?.streak?.practicedToday ? ' (today ✅)' : ' (today —)'}
+        </Text>
+        {pushMessage ? <Text style={styles.syncMsg}>{pushMessage}</Text> : null}
+        <TouchableOpacity
+          style={[styles.syncBtn, pushLoading && styles.syncBtnDisabled]}
+          onPress={handleTestPush}
+          disabled={pushLoading || !token}
+        >
+          {pushLoading ? (
+            <ActivityIndicator color={colors.primaryLight} size="small" />
+          ) : (
+            <Text style={styles.syncBtnText}>Send test push</Text>
+          )}
+        </TouchableOpacity>
       </View>
 
       <View style={styles.card}>

@@ -81,6 +81,13 @@ class DBManager {
           UNIQUE(user_id, expo_push_token)
         );
 
+        CREATE TABLE IF NOT EXISTS user_notification_prefs (
+          user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+          daily_reminder_hour INTEGER DEFAULT 9,
+          daily_reminder_minute INTEGER DEFAULT 0,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
         CREATE TABLE IF NOT EXISTS sso_identities (
           id SERIAL PRIMARY KEY,
           user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -430,6 +437,70 @@ class DBManager {
       'UPDATE push_tokens SET enabled = $1 WHERE user_id = $2',
       [enabled, userId]
     );
+  }
+
+  async saveNotificationPrefs(userId, { dailyReminderHour, dailyReminderMinute }) {
+    await this.query(
+      `INSERT INTO user_notification_prefs (user_id, daily_reminder_hour, daily_reminder_minute)
+       VALUES ($1, COALESCE($2, 9), COALESCE($3, 0))
+       ON CONFLICT (user_id)
+       DO UPDATE SET
+         daily_reminder_hour = COALESCE($2, user_notification_prefs.daily_reminder_hour),
+         daily_reminder_minute = COALESCE($3, user_notification_prefs.daily_reminder_minute),
+         updated_at = CURRENT_TIMESTAMP`,
+      [userId, dailyReminderHour ?? null, dailyReminderMinute ?? null]
+    );
+  }
+
+  async getNotificationPrefs(userId) {
+    const result = await this.query(
+      'SELECT * FROM user_notification_prefs WHERE user_id = $1',
+      [userId]
+    );
+    return result.rows[0] || { daily_reminder_hour: 9, daily_reminder_minute: 0 };
+  }
+
+  async getPracticeStreak(userId) {
+    const result = await this.query(
+      `SELECT usage_date, practice_count FROM daily_usage
+       WHERE user_id = $1 AND practice_count > 0
+       ORDER BY usage_date DESC
+       LIMIT 90`,
+      [userId]
+    );
+
+    const practicedDates = new Set(
+      result.rows.map((r) => {
+        const d = r.usage_date;
+        return d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10);
+      })
+    );
+
+    const today = new Date().toISOString().slice(0, 10);
+    const practicedToday = practicedDates.has(today);
+
+    let currentStreak = 0;
+    const cursor = new Date();
+
+    if (!practicedToday) {
+      cursor.setDate(cursor.getDate() - 1);
+    }
+
+    while (true) {
+      const key = cursor.toISOString().slice(0, 10);
+      if (practicedDates.has(key)) {
+        currentStreak += 1;
+        cursor.setDate(cursor.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+
+    return {
+      currentStreak,
+      practicedToday,
+      longestWindow: practicedDates.size,
+    };
   }
 
   async linkSsoIdentity(userId, provider, externalId, email) {

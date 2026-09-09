@@ -14,10 +14,10 @@
 | 항목 | 값 |
 |------|-----|
 | **현재 Phase** | **Phase 11 — 모바일 앱 (Expo)** |
-| **진행 Part** | **11-4: 오프라인 캐시 (WatermelonDB)** ✅ |
-| **직전 완료** | Part 11-3 — Zustand + Axios (`2f58acc`) |
-| **Handover 커밋** | Phase 11 Part 11-4 (WatermelonDB) |
-| **다음 작업** | Part 11-5: FCM 푸시 — `PHASE11_CODE_LOOP_PROMPTS.md` |
+| **진행 Part** | **11-5: FCM 푸시 (Expo Push)** ✅ |
+| **직전 완료** | Part 11-4 — WatermelonDB 오프라인 (`87d6efa`) |
+| **Handover 커밋** | Phase 11 Part 11-5 (FCM) |
+| **다음 작업** | Part 11-6: 스토어 배포 — `PHASE11_CODE_LOOP_PROMPTS.md` |
 
 ### Phase 11 진행률
 
@@ -27,8 +27,16 @@
 | **11-2** | 녹음 UX (타이머, replay, WAV 16kHz) | **✅ 완료** |
 | **11-3** | Zustand + Axios interceptors | **✅ 완료** |
 | **11-4** | 오프라인 캐시 (WatermelonDB) | **✅ 완료** |
-| 11-5 | FCM 푸시 | 🔲 |
+| **11-5** | FCM 푸시 (Expo Push) | **✅ 완료** |
 | 11-6 | App Store / Play Store | 🔲 |
+
+### Phase 11-5 산출물 (완료)
+
+- ✅ `expoPushService.js` — Expo Push API (FCM 경유)
+- ✅ `/api/notifications/streak`, `/send-test`, `/send-streak-reminder`
+- ✅ `usePushNotifications.js` — 토큰 등록 + 일일/스트릭 로컬 알림
+- ✅ ProfileScreen — 푸시 상태 + streak + 테스트 버튼
+- ✅ `PORT-ALLOCATION.md` — LookScan/medi-audit/eyecare 동기화
 
 ### Phase 11-4 산출물 (완료)
 
@@ -171,7 +179,7 @@
 | **11-2** | **녹음 UX + WAV 16kHz** | **✅ 완료** | `RecordingUI` |
 | **11-3** | **Zustand + Axios interceptors** | **✅ 완료** | `useAppStore` |
 | **11-4** | **오프라인 캐시 (WatermelonDB)** | **✅ 완료** | sync + local DB |
-| 11-5 | FCM 푸시 | 🔲 | |
+| **11-5** | **FCM 푸시 (Expo Push)** | **✅ 완료** | streak + test push |
 | 11-6 | 스토어 배포 | 🔲 | |
 
 > **프롬프트:** `PHASE11_CODE_LOOP_PROMPTS.md` | **시작:** `PHASE11_START_NOW.md` | **Book:** Ch14
@@ -341,8 +349,8 @@
 
 ## 마지막 업데이트
 - **날짜:** 2026-07-29
-- **상태:** Phase 11 Part 11-4 **✅ 완료** | Part 11-5 다음
-- **현재 작업:** FCM 푸시 알림
+- **상태:** Phase 11 Part 11-5 **✅ 완료** | Part 11-6 다음
+- **현재 작업:** App Store / Play Store 배포 (EAS)
 - **Handover 커밋:** `ed89ca5` (Phase 11 Part 11-1)
 - **브랜치:** `main`
 - **Mobile:** `cd mobile && npx expo start`

@@ -1,9 +1,9 @@
 # 개발 PC 전체 Docker 포트 배정표
 
-> **자동 생성**: 2026-09-07 — 스마트폰 LAN 접속 + Expo 포트 반영  
-> **SSOT**: 각 프로젝트 `docker-compose.yml` (실제 포트 기준)
-> **수정 방법**: docker-compose.yml 수정 후 이 스크립트 재실행
-> **마스터 위치**: `projects/PORT-ALLOCATION.md`
+> **동기화**: 2026-09-09 — LookScan `PORT-ALLOCATION.md` + pronunciation 스마트폰/Expo 반영  
+> **SSOT**: 각 프로젝트 `docker-compose.yml` (실제 포트 기준)  
+> **마스터 위치**: `e:/Office_Automation/idea-collection/projects/PORT-ALLOCATION.md`  
+> **LookScan 참조**: `e:/Office_Automation/LOOKSCAN/PORT-ALLOCATION.md`
 
 ---
 
@@ -13,7 +13,7 @@
 |------|-------------|
 | **8501** | tacr-eval vs SVG-Stock |
 
-### ✅ 최근 해결 (2026-07-29)
+### ✅ pronunciation 최근 해결 (2026-07-29)
 
 | 서비스 | 이전 | 변경 | 이유 |
 |--------|------|------|------|
@@ -24,7 +24,9 @@
 
 ## 📱 스마트폰 LAN 접속 (pronunciation)
 
-> PC와 스마트폰이 **같은 Wi-Fi** · 설정: `scripts/setup-smartphone-access.ps1`
+> **WSL + Docker Desktop:** `docker compose`는 WSL에서 실행, 포트는 **Windows 호스트**에 노출.  
+> 스마트폰은 **Windows Wi-Fi IP**(`192.168.x.x`)로 접속 — WSL IP(`172.x.x.x`) ❌  
+> 설정: `scripts/setup-smartphone-access.ps1` (Windows, 권장)
 
 | 접근 방법 | URL | 포트 |
 |----------|-----|------|
@@ -34,10 +36,6 @@
 | Expo Dev Tools | Expo CLI | 19000–19002 |
 
 **Windows 방화벽 인바운드 허용:** 5000, 5173, 8081
-
-**Web PWA 동작:** Frontend `VITE_USE_RELATIVE_API=true` → `/api` → Vite proxy → backend:5000 (스마트폰에서 localhost 불필요)
-
-**Expo 동작:** `mobile/.env` → `EXPO_PUBLIC_API_URL=http://<LAN-IP>:5000`
 
 상세: `docs/SMARTPHONE_ACCESS.md`
 
@@ -57,8 +55,8 @@
 |----------|------|------|
 | SVG-Stock 실행 중 + LM Studio **8000** | ❌ LM Studio 접근 불가 | LM Studio **1234** 사용 |
 | SVG-Stock + MEDI-IOT 동시 실행 | ⚠️ 호스트 **8000** 점유 | SVG-Stock **단독 실행** 원칙 |
-| MEDI-IOT + pronunciation Grafana | ✅ 해결 | pronunciation Grafana **3030** 사용 |
-| SVG-Stock/MEDI-IOT + pronunciation vLLM | ✅ 해결 | pronunciation vLLM **8010** 사용 |
+| MEDI-IOT + pronunciation Grafana | ✅ 해결 | pronunciation Grafana **3030** |
+| SVG-Stock/MEDI-IOT + pronunciation vLLM | ✅ 해결 | pronunciation vLLM **8010** |
 
 ### LM Studio 설정 (필수)
 
@@ -74,8 +72,6 @@
 | PowerShell | `http://localhost:1234/v1` |
 | WSL / Docker (호스트) | `http://192.168.0.12:1234/v1` |
 | Docker 컨테이너 | `http://host.docker.internal:1234/v1` |
-
-> 상세: `docs/NETWORK-GUIDE.md` · `docker-compose.dev.yml` `LOCAL_BASE_URL`
 
 ---
 
@@ -146,11 +142,10 @@
 | **3030** | 3000 | grafana |
 | **8010** | 8000 | vLLM (optional, `--profile vllm`) |
 | **1234** | 1234 | lmstudio (optional, `--profile lmstudio`) |
-| **8081** | 8081 | Expo Metro (dev only, `npm run start:lan`) |
+| **8081** | 8081 | Expo Metro (dev only) |
 | **19000–19002** | — | Expo Dev Tools (dev only) |
 
-> **스마트폰 URL:** Web `http://<LAN-IP>:5173` · API `http://<LAN-IP>:5000` · Expo `8081`  
-> **접근 URL:** Grafana `http://localhost:3030` · vLLM `http://localhost:8010/v1`
+> **스마트폰:** Web `http://<LAN-IP>:5173` · API `http://<LAN-IP>:5000`
 
 ### fin-stat
 > 재무 분석  
@@ -178,13 +173,46 @@
 | **3100** | 3100 |
 | **5453** | 5432 |
 
+### medi-audit-engine
+> 임상시험 Audit Trail + 계산식 버전 관리  
+> 경로: `/mnt/e/Office_Automation/idea-collection/projects/medi-audit-engine/`
+
+| 호스트 포트 | 컨테이너 포트 | 서비스 |
+|------------|-------------|--------|
+| **5454** | 5432 | audit-postgres |
+| **8500** | 8000 | audit-api |
+
+### eyecare-platform
+> 안과병원 B2B + 안경점 Wellness 백엔드  
+> 경로: `/mnt/e/Office_Automation/idea-collection/projects/eyecare-platform/`  
+> 추가일: **2026-08-09**
+
+| 호스트 포트 | 컨테이너 포트 | 서비스 | 용도 |
+|------------|-------------|--------|------|
+| **8211** | 8000 | eyecare-api | 인증·조직/환자·스크리닝 API |
+| **8210** | 8000 | eyecare-ai-inference | retinal ONNX 추론 |
+| **5455** | 5432 | eyecare-postgres | 플랫폼 DB |
+| **6380** | 6379 | eyecare-redis | Celery/RQ 큐·캐시 |
+
 ### tacr-eval
-> TA CR 제안서 자동 평가 시스템 (Streamlit + Gemini) — SVG-Stock과 8501 겹침, 동시 실행 불가  
+> TA CR 제안서 자동 평가 (Streamlit + Gemini) — SVG-Stock **8501** 충돌  
 > 경로: `/mnt/d/sangkny/work/doc/external_activity/TACR/SW/tacr-eval/`
 
 | 호스트 포트 | 컨테이너 포트 |
 |------------|-------------|
 | **8501** ⚠️ | 8501 |
+
+### lookscan
+> AI 비전 헬스케어 매칭 (안경원·에스테틱·피부과 O2O, 3D/PBM)  
+> 경로: `/mnt/e/Office_Automation/LOOKSCAN/`  
+> 추가일: **2026-08-23**
+
+| 호스트 포트 | 컨테이너 포트 | 서비스 | 용도 |
+|------------|-------------|--------|------|
+| **8600** | 8000 | lookscan-api | FastAPI 백엔드 |
+| **5456** | 5432 | lookscan-postgres | 온톨로지 + 트랜잭션 DB |
+
+> 예약(미구현): CV 추론 **8601**, Redis **6381** — docker-compose 반영 전까지 미사용
 
 ---
 
@@ -192,30 +220,27 @@
 
 | 조합 | 가능 여부 | 비고 |
 |------|----------|------|
-| MEDI-IOT + SVG-New-Bot | ✅ 가능 | 포트 분리됨 |
+| MEDI-IOT + SVG-New-Bot | ✅ 가능 | 포트 분리 |
 | MEDI-IOT + pronunciation | ✅ 가능 | Grafana 3030 / vLLM 8010 / Expo 8081 |
-| MEDI-IOT + paperclip | ✅ 가능 | — |
-| MEDI-IOT + proposal | ✅ 가능 | — |
-| MEDI-IOT + tacr-eval | ✅ 가능 | 포트 분리됨 |
-| pronunciation + SVG-Stock | ✅ 가능 | vLLM 8010 (SVG-Stock 8000과 분리) |
+| MEDI-IOT + lookscan | ✅ 가능 | 8600/5456 — MEDI-IOT 8000번대와 분리 |
+| eyecare-platform + lookscan | ✅ 가능 | 8210/8211/5455 vs 8600/5456 |
+| pronunciation + lookscan | ✅ 가능 | 5000/5173 vs 8600/5456 |
+| pronunciation + SVG-Stock | ✅ 가능 | vLLM 8010 (SVG-Stock 8000 분리) |
 | pronunciation smartphone + MEDI-IOT | ✅ 가능 | PWA :5173 + API :5000 (LAN) |
-| SVG-Stock + 다른 프로젝트 | ⚠️ 주의 | 80/9000/8000 점유 — 단독 실행 권장 |
-| SVG-Stock + tacr-eval | ❌ 불가 | 둘 다 **8501** 사용 — 동시 실행 금지, 한쪽을 내리고 실행 |
-| LM Studio + SVG-Stock | ⚠️ 주의 | LM Studio는 **1234** (SVG-Stock이 8000 점유) |
+| SVG-Stock + tacr-eval | ❌ 불가 | 둘 다 **8501** |
+| SVG-Stock + 다른 프로젝트 | ⚠️ 주의 | 80/9000/8000 점유 |
+| LM Studio + SVG-Stock | ⚠️ 주의 | LM Studio **1234** |
 
 ---
 
 ## 관리 명령어
 
 ```bash
-# 스마트폰 LAN 설정
+# 스마트폰 LAN (pronunciation)
 powershell -File scripts/setup-smartphone-access.ps1 -OpenFirewall
 bash scripts/setup-smartphone-access.sh
+
+# 점검
 bash scripts/test-smartphone-access.sh
-
-# 점검 (충돌 확인)
-bash scripts/check_port_conflicts.sh
-
-# 재생성 + 동기화 (docker-compose 수정 후)
-bash scripts/update_port_allocation.sh
+bash scripts/test-phase11.sh
 ```

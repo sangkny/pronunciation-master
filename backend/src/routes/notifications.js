@@ -35,4 +35,31 @@ router.put('/settings', async (req, res) => {
   }
 });
 
+router.get('/streak', async (req, res) => {
+  try {
+    const settings = await notificationManager.getSettings(req.user.userId);
+    res.json({ success: true, streak: settings.streak });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/send-test', async (req, res) => {
+  try {
+    const result = await notificationManager.sendTestPush(req.user.userId);
+    res.json({ success: true, ...result });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.post('/send-streak-reminder', async (req, res) => {
+  try {
+    const result = await notificationManager.sendStreakReminder(req.user.userId);
+    res.json({ success: true, ...result });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 export default router;

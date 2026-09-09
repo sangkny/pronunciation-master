@@ -1,6 +1,6 @@
 # Pronunciation Master — Mobile (Expo)
 
-**Phase:** 11 Part 11-4  
+**Phase:** 11 Part 11-5  
 **Stack:** React Native 0.74 + Expo SDK 51 + Zustand + Axios + WatermelonDB
 
 ## Features
@@ -128,7 +128,7 @@ bash ../scripts/test-phase11.sh
 | 11-2 | ✅ Recording UX + WAV 16kHz |
 | 11-3 | ✅ Zustand + Axios interceptors |
 | 11-4 | ✅ WatermelonDB offline |
-| 11-5 | 🔲 FCM push |
+| 11-5 | ✅ FCM / Expo Push |
 | 11-6 | 🔲 App Store / Play Store |
 
 See `PHASE11_ROADMAP.md` and `PHASE11_CODE_LOOP_PROMPTS.md`.

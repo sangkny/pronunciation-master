@@ -3,8 +3,9 @@ import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { DatabaseProvider } from '@nozbe/watermelondb/react';
 import AppNavigator from './src/navigation/AppNavigator';
+import { navigationRef } from './src/navigation/navigationRef';
+import { usePushNotifications } from './src/hooks/usePushNotifications';
 import { useAppStore } from './src/store/useAppStore';
-import * as notificationService from './src/services/notificationService';
 import database from './src/database';
 import { syncData } from './src/services/syncService';
 import { colors } from './src/constants/theme';
@@ -27,12 +28,7 @@ export default function App() {
     return () => unsubscribe();
   }, [setOnline]);
 
-  useEffect(() => {
-    if (token) {
-      notificationService.registerForPushNotifications().catch(() => {});
-      notificationService.scheduleDailyReminder(9, 0).catch(() => {});
-    }
-  }, [token]);
+  usePushNotifications(navigationRef);
 
   useEffect(() => {
     if (!isHydrated || !token) {

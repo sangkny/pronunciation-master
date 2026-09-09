@@ -1,6 +1,6 @@
 # Phase 11 Code Loop 프롬프트
 
-**상태:** Phase 11 Part 11-4 완료 ✅ | Part 11-5 다음  
+**상태:** Phase 11 Part 11-5 완료 ✅ | Part 11-6 다음  
 **목표:** React Native + Expo 모바일 앱 iOS/Android 출시  
 **로드맵:** `PHASE11_ROADMAP.md`  
 **장기 전략:** `LONG_TERM_STRATEGY_ONTOLOGY_AOMD_SAAS.md`
@@ -68,17 +68,22 @@
 
 ---
 
-## Part 11-5: 푸시 알림 (FCM) 🔲
+## Part 11-5: 푸시 알림 (FCM) ✅
 
 ```
-작업:
-- Firebase Cloud Messaging 연동 (expo-notifications 확장)
-- Backend /api/notifications/* 연동 검증
-- 일일 리마인더 + streak 알림
+완료:
+- expoPushService.js — Expo Push API (Android FCM / iOS APNs 경유)
+- notificationManager — sendTest, sendStreakReminder, streak from daily_usage
+- /api/notifications/streak, /send-test, /send-streak-reminder
+- usePushNotifications.js — 토큰 등록, 일일 09:00 + streak 20:00 로컬 알림
+- ProfileScreen — push status, streak, Send test push
+- app.json expo-notifications plugin
+- PORT-ALLOCATION.md — LookScan(8600/5456) + medi-audit + eyecare 동기화
 
 완료 기준:
-✓ FCM 토큰 등록 (iOS/Android)
-✓ 푸시 수신 테스트
+✓ FCM/Expo Push 토큰 등록 (실기기)
+✓ 서버 테스트 푸시 API
+✓ streak 알림 로직
 ```
 
 ---

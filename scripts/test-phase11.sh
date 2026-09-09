@@ -25,6 +25,8 @@ for f in \
   src/database/models/Subscription.js \
   src/hooks/useApi.js \
   src/hooks/useOfflineData.js \
+  src/hooks/usePushNotifications.js \
+  src/services/notificationService.js \
   src/navigation/navigationRef.js \
   src/navigation/AppNavigator.js \
   src/screens/GemmaAudioScreen.js \
@@ -73,6 +75,14 @@ if [ -n "$TOKEN" ]; then
   curl -s "$API/api/analysis/list" \
     -H "Authorization: Bearer $TOKEN" \
     | python3 -c "import sys,json; d=json.load(sys.stdin); print('analysis/list:', len(d.get('analyses',[])))" 2>/dev/null || true
+  curl -s -X POST "$API/api/notifications/register-token" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{"expoPushToken":"ExponentPushToken[phase11-test]","platform":"test"}' \
+    | python3 -c "import sys,json; d=json.load(sys.stdin); print('notifications/register-token:', d.get('success','?'))" 2>/dev/null || true
+  curl -s "$API/api/notifications/streak" \
+    -H "Authorization: Bearer $TOKEN" \
+    | python3 -c "import sys,json; d=json.load(sys.stdin); print('notifications/streak:', d.get('streak',{}).get('currentStreak','?'))" 2>/dev/null || true
 else
   echo "AUTH SKIP (backend offline)"
 fi
