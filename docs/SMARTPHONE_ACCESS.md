@@ -2,22 +2,49 @@
 
 > PC와 스마트폰이 **같은 Wi-Fi**에 연결되어 있어야 합니다.
 
-## 빠른 설정 (Windows)
+## WSL + Docker Desktop 아키텍처
+
+```
+[스마트폰] ──Wi-Fi──► [Windows 호스트 :5173 / :5000 / :8081]
+                              ▲
+                              │ Docker Desktop 포트 포워딩
+                              │
+                    [Docker VM — backend / frontend 컨테이너]
+                              │
+                    host.docker.internal:1234 → Windows LM Studio
+```
+
+| 구성요소 | 실행 위치 | 스마트폰이 접속하는 주소 |
+|---------|----------|------------------------|
+| backend / frontend | Docker (WSL에서 `docker compose`) | `http://<Windows-WiFi-IP>:5000` / `:5173` |
+| LM Studio | Windows 호스트 | 컨테이너 → `host.docker.internal:1234` |
+| Expo Metro | WSL 또는 Windows | `http://<Windows-WiFi-IP>:8081` |
+
+> **중요:** WSL 내부 IP(`172.x.x.x`)는 스마트폰에서 **접근 불가**합니다.  
+> 반드시 Windows Wi-Fi IP(`192.168.x.x`)를 사용하세요.
+
+## 빠른 설정 (WSL + Docker — 권장)
+
+```bash
+# WSL 터미널
+cd /mnt/d/.../pronunciation-master
+docker compose up -d --build
+```
 
 ```powershell
-# 1. Docker 스택 실행
-docker compose up -d --build
-
-# 2. LAN IP 감지 + mobile/.env 생성 + 방화벽 (관리자 권한)
+# Windows PowerShell (관리자) — Wi-Fi IP + 방화벽
 powershell -ExecutionPolicy Bypass -File scripts/setup-smartphone-access.ps1 -OpenFirewall
 ```
 
-WSL / Git Bash:
+WSL에서 LAN IP만 확인할 때 (PowerShell 경유):
 
 ```bash
-docker compose up -d --build
 bash scripts/setup-smartphone-access.sh
+# 172.x 가 나오면 실패 — Windows 스크립트 사용 또는 수동 IP:
+bash scripts/setup-smartphone-access.sh 192.168.0.12
 ```
+
+## 빠른 설정 (Windows PowerShell만)
 
 ---
 
@@ -112,7 +139,8 @@ bash scripts/test-smartphone-access.sh
 |------|------|
 | Web은 되는데 Expo API 실패 | `mobile/.env`의 `EXPO_PUBLIC_API_URL`이 LAN IP인지 확인 |
 | 둘 다 타임아웃 | Windows 방화벽, 같은 Wi-Fi 여부 확인 |
-| `localhost`로 설정됨 | `bash scripts/setup-smartphone-access.sh` 재실행 |
+| `localhost`로 설정됨 | `setup-smartphone-access.ps1` 재실행 (Windows Wi-Fi IP) |
+| WSL IP `172.x` 가 출력됨 | Windows Wi-Fi IP 수동 지정: `bash scripts/setup-smartphone-access.sh 192.168.x.x` |
 | Docker frontend 502 | `docker compose restart frontend` |
 
 ---
