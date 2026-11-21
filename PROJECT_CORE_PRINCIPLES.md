@@ -24,7 +24,7 @@
 - 명확한 프롬프트 + 완료될 때까지 반복
 
 ### 6. 지속적 문서 업데이트
-- 매 커밋마다 CURSOR_HANDOVER.md 갱신
+- 의미 있는 마일스톤/태스크 완료 시 CURSOR_HANDOVER.md 갱신 (에이전트 규칙: [AGENTS.md](./AGENTS.md))
 
 ## 현재 상황
 - Phase 1: Web MVP (100% ✅)

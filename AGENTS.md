@@ -1,0 +1,40 @@
+# Agents — Pronunciation Master
+
+Cursor and automated agents **must** follow governance v5.0 in **`docs/agent/`**.
+
+## Quick start
+
+1. Read **[CURSOR_HANDOVER.md](./CURSOR_HANDOVER.md)** §1 (current phase/part).
+2. Read **[docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md)** (architecture + constraints).
+3. Use **[docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md](./docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md)** for Goal/Task/Constraints/DoD task contracts.
+4. Consult **[docs/agent/SUBSTITUTES.yaml](./docs/agent/SUBSTITUTES.yaml)** before adding mocks or “wait for X”.
+
+## Canonical documents
+
+| ID | File | Role |
+|----|------|------|
+| 00 | [docs/agent/00_AGENT_GOVERNANCE_FINAL_RULES.md](./docs/agent/00_AGENT_GOVERNANCE_FINAL_RULES.md) | Eight stages, precedence, safety, evidence |
+| 01 | [docs/agent/01_SUBSTITUTE_FIRST_POLICY_FINAL.md](./docs/agent/01_SUBSTITUTE_FIRST_POLICY_FINAL.md) | Substitute-first, Reality Gates |
+| 02 | [docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md](./docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md) | Master prompt template |
+| 03 | [docs/agent/03_READ_ONLY_AUDIT_PROMPT.md](./docs/agent/03_READ_ONLY_AUDIT_PROMPT.md) | Audit-only (`AUDIT_REPORT.md`) |
+| 10 | [docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md) | **This project** overlay |
+
+Index and conflict resolutions: [docs/agent/README.md](./docs/agent/README.md).
+
+## Git & CI (mandatory)
+
+- **Commit only when the user explicitly asks.**
+- Do not run `git config`, force-push, or push without request.
+- Local verify first; avoid redundant GitHub Actions runs.
+
+## Substitute-first (mandatory)
+
+Unavailable vLLM, device mic, store signing, or LAN Metro are **B-class** — implement against registered substitutes, label **SIMULATED** where appropriate, plan swap in `SUBSTITUTES.yaml`. Do not block unrelated development.
+
+## Audit mode
+
+If assigned read-only governance audit: use document **03** only; write **only** `AUDIT_REPORT.md`; do not implement.
+
+## Task report format
+
+**Completed | Verified (simulated vs real; SUB-IDs; evidence) | Risks or Blockers | Exact Next Action**

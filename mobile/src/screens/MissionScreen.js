@@ -27,7 +27,8 @@ export default function MissionScreen({ route, navigation }) {
         setRecording(false);
         setProcessing(true);
 
-        const audioUri = await recordingService.stopRecording();
+        const recordingResult = await recordingService.stopRecording();
+        const audioUri = recordingResult?.audioUri ?? recordingResult;
         const sttData = await sttService.transcribeRecording(audioUri, practiceWord);
         const userPronunciation = sttData.transcript || practiceWord;
 

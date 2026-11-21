@@ -5,9 +5,14 @@
   "scripts": {
     "start": "expo start",
     "start:lan": "expo start --lan",
+    "start:dev": "expo start --dev-client --lan",
+    "start:dev:tunnel": "expo start --dev-client --tunnel",
     "start:tunnel": "expo start --tunnel",
     "android": "expo start --android",
-    "ios": "expo start --ios"
+    "ios": "expo start --ios",
+    "doctor": "expo-doctor",
+    "build:dev:android": "eas build --profile development --platform android",
+    "build:preview:android": "eas build --profile preview --platform android"
   },
   "dependencies": {
     "@nozbe/watermelondb": "^0.27.0",
@@ -15,6 +20,7 @@
     "zustand": "^4.5.5",
     "@react-native-community/netinfo": "11.3.1",
     "expo": "~51.0.0",
+    "expo-dev-client": "~4.0.29",
     "expo-av": "~14.0.7",
     "expo-device": "~6.0.2",
     "expo-file-system": "~17.0.1",

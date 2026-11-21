@@ -1,4 +1,4 @@
-import apiClient from './apiService';
+import apiClient from './apiClientBase';
 
 export async function login(email, password) {
   const { data } = await apiClient.post('/api/auth/login', { email, password });

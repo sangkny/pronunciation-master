@@ -8,7 +8,10 @@ import { usePushNotifications } from './src/hooks/usePushNotifications';
 import { useAppStore } from './src/store/useAppStore';
 import database from './src/database';
 import { syncData } from './src/services/syncService';
+import { setupApiInterceptors } from './src/services/apiService';
 import { colors } from './src/constants/theme';
+
+setupApiInterceptors();
 
 export default function App() {
   const isHydrated = useAppStore((s) => s.isHydrated);

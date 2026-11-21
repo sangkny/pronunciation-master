@@ -62,11 +62,18 @@ export async function getSttStatus() {
 }
 
 export async function getAudioInfo() {
-  return get('/api/audio/info');
+  const { data } = await apiClient.get('/api/audio/info', {
+    skipGlobalErrorHandler: true,
+  });
+  return data;
 }
 
 export async function analyzeNativeAudio(payload) {
-  return post('/api/audio/analyze-native', payload);
+  const { data } = await apiClient.post('/api/audio/analyze-native', payload, {
+    timeout: 90000,
+    skipGlobalErrorHandler: true,
+  });
+  return data;
 }
 
 export async function getSubscriptionStatus() {

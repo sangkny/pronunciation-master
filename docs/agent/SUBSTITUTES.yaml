@@ -1,0 +1,127 @@
+# Pronunciation Master — substitute registry (Governance v5.0)
+# Canonical path: docs/agent/SUBSTITUTES.yaml
+
+substitutes:
+  - id: SUB-PM-001
+    replaces: vLLM Gemma 4 native input_audio
+    dependency_class: B
+    level: L3
+    reason: GPU vLLM often unavailable in dev; profile optional in docker-compose
+    contract: GEMMA4_NATIVE_AUDIO_IMPLEMENTATION.md POST /api/audio/analyze-native
+    location:
+      code:
+        - backend/src/services/gemma4NativeAudioService.js
+      flag: ENABLE_AUDIO, AUDIO_PROVIDER, VLLM_API_URL
+    provenance:
+      source_type: synthetic
+      generator: whisper-stt-fallback@repo
+    assumptions:
+      - value: Whisper transcript sufficient for dev AOMD feedback
+        source: ASSUMPTION - not verified for pedagogy quality
+        confidence: medium
+    risk_if_wrong: Analysis quality differs from native audio; must not label as native in UI when fallback:true
+    affects_features:
+      - F-native-analyze
+      - GemmaAudioScreen
+    real_gate: vLLM healthy at VLLM_API_URL; shadow compare latency/quality
+    swap:
+      acceptance:
+        - GET /api/audio/info vllm.available true
+        - analyze-native returns provider vllm-native
+      rollback: AUDIO_PROVIDER=vllm with fallback path unchanged
+    owner: backend-agent
+    status: active
+    production_allowed: false
+    evidence_state: SIMULATED_VERIFIED
+
+  - id: SUB-PM-003
+    replaces: Online analyze during network loss
+    dependency_class: B
+    level: L2
+    reason: NetInfo offline or axios network error
+    contract: analyzeNativeWithOffline in mobile/src/services/apiService.js
+    location:
+      code:
+        - mobile/src/services/apiService.js
+        - mobile/src/services/localDbService.js
+    provenance:
+      source_type: local-fake
+      generator: saveOffline@mobile
+    risk_if_wrong: Stale offline message shown as analysis
+    affects_features:
+      - offline-sync
+    real_gate: token + isOnline + POST success
+    swap:
+      acceptance:
+        - unsynced analyses sync via syncService
+      rollback: force online-only path
+    owner: mobile-agent
+    status: active
+    production_allowed: true
+    evidence_state: SIMULATED_VERIFIED
+
+  - id: SUB-PM-004
+    replaces: WatermelonDB SQLite native module
+    dependency_class: B
+    level: L2
+    reason: Expo Go lacks WMDatabaseBridge
+    contract: mobile/src/database/index.js usesLokiAdapter
+    location:
+      code:
+        - mobile/src/database/index.js
+      flag: NativeModules.WMDatabaseBridge absent
+    risk_if_wrong: Offline DB lost on app restart
+    affects_features:
+      - offline-sync
+    real_gate: EAS development build SUB-PM-005
+    swap:
+      acceptance:
+        - log SQLite adapter (native dev build)
+      rollback: Expo Go for UI-only testing
+    owner: mobile-agent
+    status: active
+    production_allowed: false
+    evidence_state: SIMULATED_VERIFIED
+
+  - id: SUB-PM-005
+    replaces: Expo Go for native persistence / dev client
+    dependency_class: B
+    level: L4
+    reason: Dev Build APK for SQLite and cleartext LAN API
+    contract: docs/DEV_BUILD_ANDROID.md
+    location:
+      code:
+        - mobile/eas.json
+        - mobile/app.config.js
+    real_gate: eas build development profile; device install; Metro exp://
+    swap:
+      acceptance:
+        - Phase 11-6 checklist item 3 offline persist after kill
+      rollback: Expo Go + SUB-PM-004
+    owner: mobile-agent
+    status: active
+    production_allowed: false
+    evidence_state: REAL_INTEGRATION_PENDING
+
+  - id: SUB-PM-006
+    replaces: Emulator/host microphone
+    dependency_class: B
+    level: L3
+    reason: Android emulator often silent input
+    contract: validateRecording in mobile/src/utils/audioConfig.js
+    location:
+      code:
+        - mobile/src/services/audioService.js
+        - mobile/src/screens/GemmaAudioScreen.js
+    risk_if_wrong: False negative blocks valid quiet speech
+    affects_features:
+      - recording-analyze
+    real_gate: real device with peak metering above threshold
+    swap:
+      acceptance:
+        - record + analyze on physical device
+      rollback: loosen MIN_PEAK_METERING_DB only with measured data
+    owner: mobile-agent
+    status: active
+    production_allowed: true
+    evidence_state: SIMULATED_VERIFIED

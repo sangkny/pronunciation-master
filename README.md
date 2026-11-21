@@ -20,7 +20,7 @@ docker compose up -d --build
 | Frontend (dev) | http://localhost:5173 |
 | Backend API | http://localhost:5000 |
 | Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3030 (admin/admin) |
+| Grafana | http://localhost:3200 (admin/admin) |
 | vLLM (optional, `--profile vllm`) | http://localhost:8010 |
 | PostgreSQL | localhost:5432 |
 | Redis | localhost:6379 |
@@ -100,6 +100,8 @@ helm install pronunciation-master ./helm \
 
 | 문서 | 설명 |
 |------|------|
+| [AGENTS.md](./AGENTS.md) | Cursor/에이전트 거버넌스 v5.0 진입점 |
+| [docs/agent/README.md](./docs/agent/README.md) | 공통 규칙 00–03 + 프로젝트 프로토콜 10 |
 | [CURSOR_HANDOVER.md](./CURSOR_HANDOVER.md) | Handover (항상 최신) |
 | [PHASE10_FINAL_SUMMARY.md](./PHASE10_FINAL_SUMMARY.md) | Phase 10 완료 보고 |
 | [PHASE11_ROADMAP.md](./PHASE11_ROADMAP.md) | Phase 11–15 로드맵 |

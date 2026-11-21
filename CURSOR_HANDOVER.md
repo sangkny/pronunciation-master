@@ -5,6 +5,8 @@
 **프로젝트명:** Pronunciation Master  
 **목적:** AI 기반 영어 발음 교정 및 상황별 동적 학습 앱  
 
+**에이전트 거버넌스 (v5.0):** [AGENTS.md](./AGENTS.md) → [docs/agent/](./docs/agent/) (00·01·02 공통 + **10** 프로젝트 프로토콜). SUBSTITUTE: [docs/agent/SUBSTITUTES.yaml](./docs/agent/SUBSTITUTES.yaml).
+
 ---
 
 ## 🔄 현재 진행 현황 (최신 — **매 Handover 갱신**)

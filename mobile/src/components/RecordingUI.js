@@ -67,11 +67,17 @@ export default function RecordingUI({
           </View>
         ) : !hasRecording ? (
           isRecording ? (
-            <TouchableOpacity style={styles.stopBtn} onPress={onStopRecording}>
+            <TouchableOpacity
+              style={styles.stopBtn}
+              onPress={() => { onStopRecording?.()?.catch?.(() => {}); }}
+            >
               <Text style={styles.primaryBtnText}>⏹️ 녹음 중지</Text>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity style={styles.primaryBtn} onPress={onStartRecording}>
+            <TouchableOpacity
+              style={styles.primaryBtn}
+              onPress={() => { onStartRecording?.()?.catch?.(() => {}); }}
+            >
               <Text style={styles.primaryBtnText}>🎤 녹음 시작</Text>
             </TouchableOpacity>
           )
@@ -117,6 +123,9 @@ export default function RecordingUI({
             </View>
           )}
 
+          {recordedAudio.peakMeteringDb != null && recordedAudio.peakMeteringDb < -45 && (
+            <Text style={styles.hint}>⚠️ 입력 레벨 낮음 — 에뮬레이터는 마이크 없음. 실기기 권장</Text>
+          )}
           {recordedAudio.isWav === false && (
             <Text style={styles.hint}>⚠️ WAV 헤더 미확인 — Whisper 폴백 가능</Text>
           )}

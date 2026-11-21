@@ -4,11 +4,14 @@ import {
 } from 'react-native';
 import RecordingUI from '../components/RecordingUI';
 import * as audioService from '../services/audioService';
-import { analyzeNativeWithOffline } from '../services/apiService';
+import { analyzeNativeWithOffline, API_BASE_URL } from '../services/apiService';
+import { pingBackend } from '../services/apiClientBase';
 import { getLocalUserId } from '../services/localDbService';
 import { useOfflineAnalyses } from '../hooks/useOfflineData';
 import { useAppStore } from '../store/useAppStore';
-import { MAX_RECORDING_SEC, SAMPLE_RATE, AUDIO_FORMAT } from '../utils/audioConfig';
+import {
+  MAX_RECORDING_SEC, SAMPLE_RATE, AUDIO_FORMAT, validateRecording,
+} from '../utils/audioConfig';
 import { colors, spacing } from '../constants/theme';
 
 export default function GemmaAudioScreen({ route, navigation }) {
@@ -18,6 +21,7 @@ export default function GemmaAudioScreen({ route, navigation }) {
   const token = useAppStore((s) => s.token);
   const isLoading = useAppStore((s) => s.isLoading);
   const storeError = useAppStore((s) => s.error);
+  const setStoreError = useAppStore((s) => s.setError);
   const isOnline = useAppStore((s) => s.isOnline);
   const addAnalysis = useAppStore((s) => s.addAnalysis);
   const userId = getLocalUserId(user, token);
@@ -30,12 +34,18 @@ export default function GemmaAudioScreen({ route, navigation }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [serverInfo, setServerInfo] = useState(null);
+  const [backendReachable, setBackendReachable] = useState(null);
   const durationRef = useRef(0);
+  const recordingSessionRef = useRef(0);
 
   const word = 'equipment';
   const correctPronunciation = 'ih-KWIP-muhnt';
 
   useEffect(() => {
+    setStoreError(null);
+    pingBackend()
+      .then(() => setBackendReachable(true))
+      .catch(() => setBackendReachable(false));
     audioService.getServerAudioInfo().then(setServerInfo).catch(() => null);
     audioService.setDurationCallback((sec) => {
       durationRef.current = sec;
@@ -43,9 +53,11 @@ export default function GemmaAudioScreen({ route, navigation }) {
     });
     audioService.setRecordingStoppedCallback((recording) => {
       if (recording) {
-        setRecordedAudio(recording);
+        recordingSessionRef.current += 1;
+        setRecordedAudio({ ...recording, sessionId: recordingSessionRef.current });
         setIsRecording(false);
         setDuration(recording.duration || durationRef.current);
+        setResult(null);
       }
     });
     audioService.setPlaybackFinishedCallback(() => {
@@ -58,7 +70,7 @@ export default function GemmaAudioScreen({ route, navigation }) {
       audioService.setPlaybackFinishedCallback(null);
       audioService.cancelRecording().catch(() => {});
     };
-  }, []);
+  }, [setStoreError]);
 
   const resetSession = useCallback(() => {
     setRecordedAudio(null);
@@ -68,6 +80,8 @@ export default function GemmaAudioScreen({ route, navigation }) {
     setError('');
     setIsPlaying(false);
   }, []);
+
+  const isResultCurrent = result?.sessionId === recordedAudio?.sessionId;
 
   const startRecording = async () => {
     setError('');
@@ -87,8 +101,14 @@ export default function GemmaAudioScreen({ route, navigation }) {
       const recording = await audioService.stopRecording();
       setIsRecording(false);
       if (recording) {
-        setRecordedAudio(recording);
+        recordingSessionRef.current += 1;
+        setRecordedAudio({ ...recording, sessionId: recordingSessionRef.current });
         setDuration(recording.duration || durationRef.current);
+        setResult(null);
+        const check = validateRecording(recording);
+        if (!check.ok) {
+          setError(check.reason);
+        }
       }
     } catch (err) {
       setError(err.message);
@@ -113,9 +133,13 @@ export default function GemmaAudioScreen({ route, navigation }) {
   };
 
   const handleCancel = async () => {
-    await audioService.cancelRecording();
-    resetSession();
-    setIsRecording(false);
+    try {
+      await audioService.cancelRecording();
+      resetSession();
+      setIsRecording(false);
+    } catch (err) {
+      setError(err.message || '녹음 취소 실패');
+    }
   };
 
   const analyzeAudio = async () => {
@@ -124,11 +148,21 @@ export default function GemmaAudioScreen({ route, navigation }) {
       return;
     }
 
+    const validation = validateRecording(recordedAudio);
+    if (!validation.ok) {
+      setError(validation.reason);
+      setResult(null);
+      return;
+    }
+
     if (!isOnline) {
       setError('');
     }
 
+    const sessionId = recordedAudio.sessionId ?? recordingSessionRef.current;
+
     setError('');
+    setStoreError(null);
     setIsAnalyzing(true);
     setResult(null);
 
@@ -140,6 +174,7 @@ export default function GemmaAudioScreen({ route, navigation }) {
         audioBase64: recordedAudio.audioBase64,
         audioUri: recordedAudio.audioUri,
         audioDuration: recordedAudio.duration || duration,
+        audioFormat: recordedAudio.audioFormat || 'wav',
         word,
         correctPronunciation,
         userLevel: (tier || 'Free').toLowerCase(),
@@ -153,12 +188,18 @@ export default function GemmaAudioScreen({ route, navigation }) {
         fallback: data.fallback,
         offline: data.offline,
         word,
+        sessionId,
+        analyzedAt: new Date().toISOString(),
+        recordingDuration: recordedAudio.duration,
       };
 
       addAnalysis(analysisResult);
-      setResult(analysisResult);
+      if (sessionId === (recordedAudio.sessionId ?? recordingSessionRef.current)) {
+        setResult(analysisResult);
+      }
+      setStoreError(null);
     } catch (err) {
-      setError(storeError || err.response?.data?.error || err.message);
+      setError(err.response?.data?.error || err.message || '분석에 실패했습니다');
     } finally {
       setIsAnalyzing(false);
     }
@@ -218,6 +259,12 @@ export default function GemmaAudioScreen({ route, navigation }) {
         <Text style={styles.error}>{error || storeError}</Text>
       ) : null}
 
+      {backendReachable === false && (
+        <Text style={styles.offline}>
+          📡 백엔드에 연결할 수 없습니다 ({API_BASE_URL}). PC와 같은 Wi-Fi인지, Docker·방화벽(5000)을 확인하세요.
+        </Text>
+      )}
+
       {!isOnline && (
         <Text style={styles.offline}>📡 오프라인 — 로컬 저장 후 동기화됩니다</Text>
       )}
@@ -243,13 +290,19 @@ export default function GemmaAudioScreen({ route, navigation }) {
         </View>
       )}
 
-      {result && (
+      {result && isResultCurrent && (
         <View style={styles.resultCard}>
           <Text style={styles.resultTitle}>AOMD 피드백</Text>
           <Text style={styles.provider}>
             {result.offline ? '📦 Offline (로컬 저장)' : result.nativeAudio ? '🟢 Native Audio' : '🟡 Fallback'} · {result.provider}
             {result.latencyMs ? ` · ${result.latencyMs}ms` : ''}
+            {result.recordingDuration != null ? ` · ${result.recordingDuration.toFixed(1)}s` : ''}
           </Text>
+          {result.analyzedAt && (
+            <Text style={styles.analyzedAt}>
+              분석 시각: {new Date(result.analyzedAt).toLocaleTimeString()}
+            </Text>
+          )}
           <View style={styles.feedbackBox}>
             <Text style={styles.analysis}>{result.analysis}</Text>
           </View>
@@ -335,6 +388,7 @@ const styles = StyleSheet.create({
   },
   analyzingLabel: { color: colors.textMuted, textAlign: 'center', marginTop: 8 },
   provider: { color: colors.textMuted, fontSize: 12 },
+  analyzedAt: { color: colors.textMuted, fontSize: 11 },
   feedbackBox: {
     backgroundColor: colors.background,
     borderRadius: 12,
