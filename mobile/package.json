@@ -12,6 +12,8 @@
     "ios": "expo start --ios",
     "doctor": "expo-doctor",
     "build:dev:android": "eas build --profile development --platform android",
+    "build:dev:ios": "eas build --profile development --platform ios",
+    "build:dev:ios-simulator": "eas build --profile development-simulator --platform ios",
     "build:preview:android": "eas build --profile preview --platform android"
   },
   "dependencies": {

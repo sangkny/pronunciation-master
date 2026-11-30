@@ -108,6 +108,8 @@ helm install pronunciation-master ./helm \
 | [book/README.md](./book/README.md) | Book Ch0–13 |
 | [KUBERNETES_DEPLOYMENT.md](./KUBERNETES_DEPLOYMENT.md) | K8s 배포 |
 | [docs/SMARTPHONE_ACCESS.md](./docs/SMARTPHONE_ACCESS.md) | 스마트폰 LAN 접속 |
+| [docs/DEV_BUILD_ANDROID.md](./docs/DEV_BUILD_ANDROID.md) | Android Dev Build (EAS) |
+| [docs/DEV_BUILD_IOS.md](./docs/DEV_BUILD_IOS.md) | iOS Dev Build (EAS) |
 | [PORT-ALLOCATION.md](./PORT-ALLOCATION.md) | 전체 포트 배정표 |
 | [PROMETHEUS_GRAFANA_MONITORING.md](./PROMETHEUS_GRAFANA_MONITORING.md) | 모니터링 |
 

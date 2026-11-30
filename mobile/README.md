@@ -129,6 +129,22 @@ bash ../scripts/test-phase11.sh
 | 11-3 | ✅ Zustand + Axios interceptors |
 | 11-4 | ✅ WatermelonDB offline |
 | 11-5 | ✅ FCM / Expo Push |
-| 11-6 | 🔲 App Store / Play Store |
+| 11-6 | 🔄 EAS Dev Build — `docs/DEV_BUILD_ANDROID.md` |
 
 See `PHASE11_ROADMAP.md` and `PHASE11_CODE_LOOP_PROMPTS.md`.
+
+## Dev Build (Phase 11-6)
+
+Expo Go 대신 SQLite 영구 DB를 쓰려면 **Development Build** APK를 설치하세요.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run-dev-build-prep.ps1
+cd mobile
+npx eas login
+npx eas init
+npm run build:dev:android
+# 설치 후
+npm run start:dev
+```
+
+상세: [`docs/DEV_BUILD_ANDROID.md`](../docs/DEV_BUILD_ANDROID.md) · iOS: [`docs/DEV_BUILD_IOS.md`](../docs/DEV_BUILD_IOS.md)

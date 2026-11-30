@@ -1,0 +1,53 @@
+{
+  "cli": {
+    "version": ">= 12.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_AUDIO_SAMPLE_RATE": "16000",
+        "EXPO_PUBLIC_AUDIO_MAX_DURATION": "10000",
+        "EXPO_PUBLIC_AUDIO_FORMAT": "WAV",
+        "EXPO_PUBLIC_AUDIO_QUALITY": "HIGH"
+      }
+    },
+    "development-simulator": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "EXPO_PUBLIC_AUDIO_SAMPLE_RATE": "16000",
+        "EXPO_PUBLIC_AUDIO_MAX_DURATION": "10000",
+        "EXPO_PUBLIC_AUDIO_FORMAT": "WAV",
+        "EXPO_PUBLIC_AUDIO_QUALITY": "HIGH"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_AUDIO_SAMPLE_RATE": "16000",
+        "EXPO_PUBLIC_AUDIO_MAX_DURATION": "10000"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
