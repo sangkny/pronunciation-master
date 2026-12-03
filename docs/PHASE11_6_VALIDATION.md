@@ -65,6 +65,8 @@ Continue with Expo Go / Dev Client on authorized device per dev guide when avail
 
 1. Physical Android E2E after Dev Client install (checklist in `DEV_BUILD_ANDROID.md`).
 2. Optional: start vLLM/Gemma for **REAL** native provider evidence (`SUBSTITUTES.yaml` swap).
-3. CI after lockfile fix:
-   - `47090654695` / `47090665850` — **failure** at frontend `npm ci` (`onnxruntime-node` CUDA binary 404).
-   - Fix: `frontend/.npmrc` + `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` in workflow (next push).
+3. CI timeline (GitHub Actions `CI` workflow on `main`):
+   - `47070694486` — **failure** missing `package-lock.json` for `setup-node` cache.
+   - `47090654695` / `47090665850` — **failure** frontend `onnxruntime-node` CUDA binary 404 → `frontend/.npmrc`.
+   - `47091100159` — **failure** smoke `test-phase9.sh` (backend never healthy; no Redis in job).
+   - **`47091537311`** — **success** @ `f2f0224` (lockfiles, npm ci, Redis service, strict health wait).
