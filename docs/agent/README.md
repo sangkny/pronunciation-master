@@ -41,7 +41,8 @@ When rules disagree, apply in this order:
 |-------|------------|
 | Handover updates | `PROJECT_CORE_PRINCIPLES.md` “매 커밋마다 CURSOR_HANDOVER” → **meaningful checkpoint** (task/phase complete), not every intermediate save. |
 | Commits | Governance “meaningful local checkpoints” **and** user rule “commit only when requested” — both require **user-directed** commits unless hooks auto-fix. |
-| Architecture | Do **not** replace Docker/Expo/Ontology/AOMD stack; extend via adapters per substitute-first. |
+| Architecture | Do **not** replace Docker/Expo/Ontology/AOMD stack; extend via adapters per substitute-first. SSOT: `docs/ARCHITECTURE.md`. |
+| Portfolio | Independent product — parent registry read-only; **XPN-001** in protocol **10**; local index `docs/PORTFOLIO_RELATIONSHIPS.md`. |
 | Audio evidence | Whisper/mock/offline paths are **SIMULATED_VERIFIED** until vLLM/LM Studio real adapter passes contract tests — not clinical or release approval. |
 | Read-only audit | Audit agent writes **only** `AUDIT_REPORT.md`; implementation uses `02` + `10`, not `03`. |
 

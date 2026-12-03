@@ -50,6 +50,28 @@ Full fields: [SUBSTITUTES.yaml](./SUBSTITUTES.yaml).
 - **Audio capture:** Android `.m4a`; metering-based silence guard in `validateRecording`.
 - **Ports:** Grafana **3200** (Windows Hyper-V); vLLM **8010** — see `PORT-ALLOCATION.md`.
 
+## Portfolio alignment (read-only)
+
+| Item | Value |
+|------|--------|
+| Parent registry | `sangkny/projects` **`PORTFOLIO-ARCH-2026-12-03.1`** (`297920876882772beb6f08ce8f3e76b28566b489`) |
+| This product | `#12 pronunciation-master` · **INDEPENDENT** · `language-product` |
+| Local index | [docs/PORTFOLIO_RELATIONSHIPS.md](../PORTFOLIO_RELATIONSHIPS.md) · [docs/ARCHITECTURE.md](../ARCHITECTURE.md) |
+
+No parent compose coupling, no peer-repo edits, no mandatory Design System.
+
+## XPN-001 (cross-project notification — agents)
+
+Applies **XPN-001** from parent `PROJECT-RELATIONSHIPS.yaml` when work is portfolio-visible:
+
+**Triggers (this repo as provider):** breaking `analyze-native` or mobile auth/API contract; new mandatory runtime dep on parent/shared/medical products; design-system major adoption; submodule/gitlink proposal.
+
+**Steps:** (1) one-paragraph intent in this repo’s docs/handover; (2) notify consumer owners if any — today **consumer: none**; (3) report registry drift to parent owner (e.g. checkpoint SHA); (4) do **not** edit `sangkny/projects` or consumers’ repos from this agent.
+
+**Forbidden:** automatic gitlink updates, peer-repo edits, forced Astryx/Design System migration, clinical merges without authorization.
+
+Default portfolio `change_notification: none` for `rel-pron-indep` does **not** waive internal contract discipline above.
+
 ## Agent constraints (project-specific)
 
 1. **No new frameworks** unless substitute-first and user-approved; extend existing services/adapters.

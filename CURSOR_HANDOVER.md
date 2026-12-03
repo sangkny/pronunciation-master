@@ -24,6 +24,8 @@
 | **Android E2E** | **NOT_RUN** (Dev Client on device) — see `docs/PHASE11_6_VALIDATION.md` |
 | **다음 작업** | EAS Dev Build 실기기 E2E → Play/App 준비 — `docs/DEV_BUILD_ANDROID.md`, `docs/DEV_BUILD_IOS.md` |
 | **Astryx** | Web PWA: optional deferred — `docs/ASTRYX_UI_ADOPTION.md` |
+| **Portfolio** | `PORTFOLIO-ARCH-2026-12-03.1` @ `sangkny/projects` `297920876` — `docs/PORTFOLIO_RELATIONSHIPS.md` |
+| **Architecture SSOT** | `docs/ARCHITECTURE.md` (Mermaid; independent product #12) |
 
 ### Phase 11 진행률
 

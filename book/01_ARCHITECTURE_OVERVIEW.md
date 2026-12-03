@@ -1,12 +1,15 @@
 # Chapter 1: 아키텍처 개요
 
+> **SSOT (갱신):** 제품 런타임·Mermaid 다이어그램·포트폴리오 경계는 **[docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)**.  
+> MEDI-IoT 포트폴리오: **`PORTFOLIO-ARCH-2026-12-03.1`** @ `sangkny/projects` `297920876` — [docs/PORTFOLIO_RELATIONSHIPS.md](../docs/PORTFOLIO_RELATIONSHIPS.md).
+
 ## 목적 (Why)
 
 전체 시스템 구조를 이해하고, 개발·배포·확장 시 참조할 기술 사양서를 확립합니다.
 
 ## 구현 내용 (How)
 
-### 시스템 다이어그램
+### 시스템 다이어그램 (요약)
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌──────────────┐
@@ -21,6 +24,8 @@
                     │ Gemma 4 :1234│
                     └──────────────┘
 ```
+
+상세·Redis·모니터링·포트폴리오 맥락: **docs/ARCHITECTURE.md**.
 
 ### 핵심 엔진
 | 엔진 | 역할 |

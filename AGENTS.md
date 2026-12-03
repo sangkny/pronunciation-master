@@ -8,6 +8,11 @@ Cursor and automated agents **must** follow governance v5.0 in **`docs/agent/`**
 2. Read **[docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md)** (architecture + constraints).
 3. Use **[docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md](./docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md)** for Goal/Task/Constraints/DoD task contracts.
 4. Consult **[docs/agent/SUBSTITUTES.yaml](./docs/agent/SUBSTITUTES.yaml)** before adding mocks or “wait for X”.
+5. Portfolio role (independent product): **[docs/PORTFOLIO_RELATIONSHIPS.md](./docs/PORTFOLIO_RELATIONSHIPS.md)** — canonical parent **`PORTFOLIO-ARCH-2026-12-03.1`**.
+
+## XPN-001 (summary)
+
+Cross-project change notification: document breaking API or new runtime coupling here first; **no** parent/peer repo edits; **no** forced Design System. Full rules: **10** protocol § XPN-001.
 
 ## Canonical documents
 
@@ -18,6 +23,8 @@ Cursor and automated agents **must** follow governance v5.0 in **`docs/agent/`**
 | 02 | [docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md](./docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md) | Master prompt template |
 | 03 | [docs/agent/03_READ_ONLY_AUDIT_PROMPT.md](./docs/agent/03_READ_ONLY_AUDIT_PROMPT.md) | Audit-only (`AUDIT_REPORT.md`) |
 | 10 | [docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md) | **This project** overlay |
+| — | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Product runtime architecture + Mermaid |
+| — | [docs/PORTFOLIO_RELATIONSHIPS.md](./docs/PORTFOLIO_RELATIONSHIPS.md) | Portfolio boundaries (parent SSOT external) |
 
 Index and conflict resolutions: [docs/agent/README.md](./docs/agent/README.md).
 
