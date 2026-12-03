@@ -16,10 +16,11 @@
 | 항목 | 값 |
 |------|-----|
 | **현재 Phase** | **Phase 11 — 모바일 앱 (Expo)** |
-| **진행 Part** | **11-5: FCM 푸시 (Expo Push)** ✅ |
-| **직전 완료** | Part 11-4 — WatermelonDB 오프라인 (`87d6efa`) |
-| **Handover 커밋** | Phase 11 Part 11-5 (FCM) |
-| **다음 작업** | Part 11-6: 스토어 배포 — `PHASE11_CODE_LOOP_PROMPTS.md` |
+| **진행 Part** | **11-6: Dev Build / 스토어 배포 준비** 🔶 |
+| **직전 완료** | Part 11-5 — FCM 푸시; Android Expo Go 1차 검증 (`8b323b7`) |
+| **Handover 커밋** | iOS Dev Build docs (`2d07ddd`); checkpoint publish pending push |
+| **다음 작업** | EAS Dev Build 실기기 E2E → Play/App 준비 — `docs/DEV_BUILD_ANDROID.md`, `docs/DEV_BUILD_IOS.md` |
+| **Astryx** | Web PWA: optional deferred — `docs/ASTRYX_UI_ADOPTION.md` |
 
 ### Phase 11 진행률
 
@@ -30,7 +31,7 @@
 | **11-3** | Zustand + Axios interceptors | **✅ 완료** |
 | **11-4** | 오프라인 캐시 (WatermelonDB) | **✅ 완료** |
 | **11-5** | FCM 푸시 (Expo Push) | **✅ 완료** |
-| 11-6 | App Store / Play Store | 🔲 |
+| **11-6** | Dev Client + EAS + 스토어 준비 (Android/iOS) | **🔶 진행 중** |
 
 ### Phase 11-5 산출물 (완료)
 

@@ -27,6 +27,12 @@ Index and conflict resolutions: [docs/agent/README.md](./docs/agent/README.md).
 - Do not run `git config`, force-push, or push without request.
 - Local verify first; avoid redundant GitHub Actions runs.
 
+## Baseline preservation
+
+- Approved policy: `docs/agent/00`–`03`, `10`, `11` — **do not rewrite** without explicit approval.
+- Cross-project tracking (SVG-Analyzer Phase 1 evidence, Phase 2 **draft** deltas): [docs/agent/GOVERNANCE_BASELINE_PRESERVATION.md](./docs/agent/GOVERNANCE_BASELINE_PRESERVATION.md), [GOVERNANCE_DELTA_PROPOSALS.md](./docs/agent/GOVERNANCE_DELTA_PROPOSALS.md).
+- Separate **authority** | **implementation** | **verification** | **release** (see preservation doc).
+
 ## Substitute-first (mandatory)
 
 Unavailable vLLM, device mic, store signing, or LAN Metro are **B-class** — implement against registered substitutes, label **SIMULATED** where appropriate, plan swap in `SUBSTITUTES.yaml`. Do not block unrelated development.

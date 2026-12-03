@@ -6,6 +6,7 @@
 # 의존성
 node_modules/
 mobile/node_modules/
+mobile/.expo/
 dist/
 build/
 package-lock.json

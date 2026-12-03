@@ -3,7 +3,7 @@ set -e
 
 API="${API_URL:-http://localhost:5000}"
 PROM="${PROMETHEUS_URL:-http://localhost:9090}"
-GRAFANA="${GRAFANA_URL:-http://localhost:3000}"
+GRAFANA="${GRAFANA_URL:-http://localhost:3200}"
 NAMESPACE="${K8S_NAMESPACE:-pronunciation-master}"
 
 echo "=== Monitoring Test (Phase 10 Part 4) ==="

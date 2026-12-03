@@ -97,10 +97,10 @@ npm run start:tunnel
 | **5000** | Backend API | ✅ Expo / 직접 API |
 | **8081** | Expo Metro | ✅ Expo Go (LAN 모드) |
 | **19000–19002** | Expo Dev Tools | ✅ (Expo CLI) |
-| 3030 | Grafana | PC 모니터링용 |
+| 3200 | Grafana | PC 모니터링용 |
 | 8010 | vLLM (optional) | PC/GPU 서버용 |
 
-> Grafana(3030), vLLM(8010)은 MEDI-IOT/SVG-Stock과 충돌 방지를 위해 이미 재배정됨.
+> Grafana(3200), vLLM(8010)은 MEDI-IOT/SVG-Stock·Windows Hyper-V 예약 포트와 충돌 방지를 위해 재배정됨.
 
 ---
 

@@ -1,6 +1,6 @@
 # Phase 11 Code Loop 프롬프트
 
-**상태:** Phase 11 Part 11-5 완료 ✅ | Part 11-6 다음  
+**상태:** Phase 11 Part 11-5 완료 ✅ | Part 11-6 진행 중 (EAS 설정 완료)  
 **목표:** React Native + Expo 모바일 앱 iOS/Android 출시  
 **로드맵:** `PHASE11_ROADMAP.md`  
 **장기 전략:** `LONG_TERM_STRATEGY_ONTOLOGY_AOMD_SAAS.md`
@@ -88,16 +88,18 @@
 
 ---
 
-## Part 11-6: 스토어 배포 🔲
+## Part 11-6: 스토어 배포 🔄
 
 ```
 작업:
-- EAS Build (eas.json)
-- App Store Connect / Google Play Console
-- 스크린샷 + 개인정보 처리방침
-- CI: mobile lint + expo doctor
+- ✅ EAS Build (eas.json, app.config.js, expo-dev-client)
+- ✅ docs/DEV_BUILD_ANDROID.md + run-dev-build-prep.ps1
+- 🔲 eas login + eas init + build:dev:android (APK)
+- 🔲 App Store Connect / Google Play Console
+- 🔲 스크린샷 + 개인정보 처리방침
 
 완료 기준:
+✓ Android Dev Build APK + SQLite 오프라인 DB
 ✓ TestFlight / Internal Testing 빌드
 ✓ 스토어 제출 체크리스트
 ```

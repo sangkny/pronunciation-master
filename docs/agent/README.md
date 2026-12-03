@@ -16,6 +16,15 @@
 
 **Entry point for Cursor:** repository root [AGENTS.md](../../AGENTS.md).
 
+### Baseline preservation (v5.0)
+
+- **Do not edit** `00`–`03` semantics without human-approved promotion.
+- Cross-project / SVG-Analyzer evidence and **draft** deltas only:
+  - [GOVERNANCE_BASELINE_PRESERVATION.md](./GOVERNANCE_BASELINE_PRESERVATION.md)
+  - [GOVERNANCE_DELTA_PROPOSALS.md](./GOVERNANCE_DELTA_PROPOSALS.md) (`DRAFT — NOT POLICY`)
+
+Implementation success or SVG pilot results **do not** automatically change `00`–`11`.
+
 ## Precedence (conflict resolution)
 
 When rules disagree, apply in this order:

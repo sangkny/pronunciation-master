@@ -1,24 +1,55 @@
 # 개발 PC 전체 Docker 포트 배정표
 
-> **동기화**: 2026-09-09 — LookScan `PORT-ALLOCATION.md` + pronunciation 스마트폰/Expo 반영  
+> **동기화**: 2026-09-11 — 마스터 `projects/PORT-ALLOCATION.md` + LookScan + **Windows Hyper-V 예약 포트** 반영  
 > **SSOT**: 각 프로젝트 `docker-compose.yml` (실제 포트 기준)  
 > **마스터 위치**: `e:/Office_Automation/idea-collection/projects/PORT-ALLOCATION.md`  
 > **LookScan 참조**: `e:/Office_Automation/LOOKSCAN/PORT-ALLOCATION.md`
 
 ---
 
-## ⚠️ 충돌 현황
+## ⚠️ Windows Hyper-V / Docker Desktop 예약 포트
+
+Windows에서 `bind: access a socket in a way forbidden` 오류는 **다른 프로젝트와의 충돌이 아니라** OS 예약 범위일 수 있습니다.
+
+```powershell
+netsh interface ipv4 show excludedportrange protocol=tcp
+```
+
+**본 PC 예시 (2026-09-11):**
+
+| 시작 | 끝 | 영향 |
+|------|-----|------|
+| 1043 | 1142 | ❌ 사용 불가 |
+| 1143 | 1242 | ❌ 사용 불가 |
+| 1243 | 1342 | ❌ 사용 불가 |
+| 2877 | 2976 | ❌ 사용 불가 |
+| **2977** | **3076** | ❌ **3030, 3000~3076 대부분 불가** |
+| **3077** | **3176** | ❌ **3100(paperclip) 등 불가** |
+| 5357 | 5357 | ❌ |
+| 8029 | 8029 | ⚠️ vLLM 8010은 OK, 8029는 불가 |
+| 8996 | 8996 | ❌ |
+| 50000 | 50059 | ❌ |
+
+**안전 구간 (본 PC):** `1343–2876`, `3177–5356`, `5360–8028`, `8030–8995`, `9000+`(프로젝트별 확인)
+
+> pronunciation **Grafana**는 MEDI-IOT 3000 충돌 + Hyper-V **2977–3076** 때문에 **3200** 사용.
+
+---
+
+## ⚠️ 프로젝트 간 충돌 현황
 
 | 포트 | 충돌 프로젝트 |
 |------|-------------|
 | **8501** | tacr-eval vs SVG-Stock |
+| **3000** | MEDI-IOT vs (구) pronunciation Grafana |
+| **8000** | SVG-Stock vs MEDI-IOT API vs (구) vLLM |
 
-### ✅ pronunciation 최근 해결 (2026-07-29)
+### ✅ pronunciation 포트 재배정 이력
 
-| 서비스 | 이전 | 변경 | 이유 |
-|--------|------|------|------|
-| pronunciation **Grafana** | 3000 | **3030** | MEDI-IOT 3000과 충돌 |
-| pronunciation **vLLM** | 8000 | **8010** | SVG-Stock / MEDI-IOT 8000과 충돌 |
+| 서비스 | v1 | v2 | v3 (현재) | 이유 |
+|--------|-----|-----|-----------|------|
+| **Grafana** | 3000 | 3030 | **3200** | MEDI-IOT 3000 + Win Hyper-V 2977–3076 |
+| **vLLM** | 8000 | — | **8010** | SVG-Stock / MEDI-IOT 8000 |
 
 ---
 
@@ -32,7 +63,7 @@
 |----------|-----|------|
 | **Web PWA** (브라우저) | `http://<LAN-IP>:5173` | 5173 |
 | **Backend API** (Expo/직접) | `http://<LAN-IP>:5000` | 5000 |
-| **Expo Metro** (Expo Go) | `npm run start:lan` | 8081 |
+| **Expo Metro** (Expo Go / Dev Build) | `npm run start:lan` | 8081 |
 | Expo Dev Tools | Expo CLI | 19000–19002 |
 
 **Windows 방화벽 인바운드 허용:** 5000, 5173, 8081
@@ -48,15 +79,6 @@
 | **LM Studio** | **1234** | Windows (`192.168.0.12`) | Serve on Local Network 필수 |
 | **GPU 서버 SSH** | **22** | `192.168.0.23` | `medi-train:gpu` · CNN 훈련 |
 | GPU 서버 (Docker) | — | `192.168.0.23` | 호스트 포트 외부 미노출 |
-
-### ⚠️ 포트 충돌 주의 (외부 서비스)
-
-| 충돌 상황 | 결과 | 해결 |
-|----------|------|------|
-| SVG-Stock 실행 중 + LM Studio **8000** | ❌ LM Studio 접근 불가 | LM Studio **1234** 사용 |
-| SVG-Stock + MEDI-IOT 동시 실행 | ⚠️ 호스트 **8000** 점유 | SVG-Stock **단독 실행** 원칙 |
-| MEDI-IOT + pronunciation Grafana | ✅ 해결 | pronunciation Grafana **3030** |
-| SVG-Stock/MEDI-IOT + pronunciation vLLM | ✅ 해결 | pronunciation vLLM **8010** |
 
 ### LM Studio 설정 (필수)
 
@@ -79,168 +101,158 @@
 
 ### MEDI-IOT
 > 주력 안과 AI 플랫폼  
-> 경로: `/mnt/e/Office_Automation/idea-collection/projects/`
+> 경로: `e:/Office_Automation/idea-collection/projects/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **1883** | 1883 |
-| **3000** | 80 |
-| **3001** | 3000 |
-| **3010** | 3000 |
-| **5452** | 5432 |
-| **8001** | 8000 |
-| **8002** | 8000 |
-| **8003** | 8000 |
-| **8004** | 8000 |
-| **8011** | 8010 |
-| **8080** | 8080 |
-| **8090** | 80 |
-| **9002** | 9001 |
-| **9010** | 9000 |
-| **9011** | 9001 |
-| **9091** | 9090 |
+| 호스트 | 컨테이너 | 비고 |
+|--------|---------|------|
+| 1883 | 1883 | MQTT |
+| 3000 | 80 | ⚠️ Win Hyper-V 예약 가능 |
+| 3001 | 3000 | |
+| 3010 | 3000 | |
+| 5452 | 5432 | postgres |
+| 8001–8004 | 8000 | API |
+| 8011 | 8010 | |
+| 8080 | 8080 | |
+| 8090 | 80 | |
+| 9002 | 9001 | |
+| 9010 | 9000 | |
+| 9011 | 9001 | |
+| 9091 | 9090 | prometheus |
 
 ### SVG-New-Bot
-> 챗봇 플랫폼  
-> 경로: `/mnt/d/sangkny/work/doc/external_activity/SVG-New-Bot/`
+> 경로: `d:/sangkny/work/doc/external_activity/SVG-New-Bot/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **3002** | 3000 |
-| **5679** | 5678 |
-| **8100** | 8000 |
-| **11434** | 11434 |
+| 호스트 | 컨테이너 |
+|--------|---------|
+| 3002 | 3000 |
+| 5679 | 5678 |
+| 8100 | 8000 |
+| 11434 | 11434 |
 
 ### SVG-Stock
-> 주식 추천 MVP (단독 실행 원칙)  
-> 경로: `/mnt/d/sangkny/work/doc/external_activity/SVG-Stock-Recommend-MVP/`
+> 단독 실행 원칙  
+> 경로: `d:/sangkny/work/doc/external_activity/SVG-Stock-Recommend-MVP/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **80** | 80 |
-| **443** | 443 |
-| **5433** | 5432 |
-| **5434** | 5432 |
-| **5678** | 5678 |
-| **8000** | 8000 |
-| **8501** ⚠️ | 8501 |
-| **9000** | 9000 |
-| **9001** | 9001 |
-| **26379** | 6379 |
+| 호스트 | 컨테이너 | 비고 |
+|--------|---------|------|
+| 80 | 80 | |
+| 443 | 443 | |
+| 5433–5434 | 5432 | |
+| 5678 | 5678 | |
+| **8000** | 8000 | ⚠️ 점유 |
+| **8501** | 8501 | ⚠️ tacr-eval 충돌 |
+| 9000–9001 | 9000–9001 | |
+| 26379 | 6379 | |
 
-### pronunciation
-> 발음 교정 앱 (Pronunciation Master)  
-> 경로: `/mnt/d/sangkny/work/doc/external_activity/Learning-Languages/pronunciation-master/`
+### pronunciation (Pronunciation Master)
+> 경로: `d:/sangkny/work/doc/external_activity/Learning-Languages/pronunciation-master/`
 
-| 호스트 포트 | 컨테이너 포트 | 서비스 |
-|------------|-------------|--------|
-| **5000** | 5000 | backend |
-| **5173** | 5173 | frontend (PWA — smartphone browser) |
-| **5432** | 5432 | postgres |
-| **6379** | 6379 | redis |
-| **9090** | 9090 | prometheus |
-| **3030** | 3000 | grafana |
-| **8010** | 8000 | vLLM (optional, `--profile vllm`) |
-| **1234** | 1234 | lmstudio (optional, `--profile lmstudio`) |
-| **8081** | 8081 | Expo Metro (dev only) |
-| **19000–19002** | — | Expo Dev Tools (dev only) |
+| 호스트 | 컨테이너 | 서비스 | 비고 |
+|--------|---------|--------|------|
+| **5000** | 5000 | backend | 스마트폰 API |
+| **5173** | 5173 | frontend | PWA |
+| **5432** | 5432 | postgres | |
+| **6379** | 6379 | redis | |
+| **9090** | 9090 | prometheus | |
+| **3200** | 3000 | grafana | `.env` `GRAFANA_PORT` |
+| **8010** | 8000 | vllm | optional `--profile vllm` |
+| **1234** | 1234 | lmstudio | optional `--profile lmstudio` |
+| **8081** | — | Expo Metro | dev only |
+| 19000–19002 | — | Expo Dev Tools | dev only |
 
-> **스마트폰:** Web `http://<LAN-IP>:5173` · API `http://<LAN-IP>:5000`
+```bash
+# Grafana URL
+http://localhost:3200   # admin / admin
+```
 
 ### fin-stat
-> 재무 분석  
-> 경로: `/mnt/d/sangkny/work/doc/external_activity/svg-fin-stat-analyzer/template/`
+> 경로: `d:/sangkny/work/doc/external_activity/svg-fin-stat-analyzer/template/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **8300** | 8000 |
+| 호스트 | 컨테이너 |
+|--------|---------|
+| 8300 | 8000 |
 
 ### proposal
-> 제안서 에이전트  
-> 경로: `/mnt/e/Office_Automation/svg-proposal-agent/`
+> 경로: `e:/Office_Automation/svg-proposal-agent/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **5680** | 5678 |
+| 호스트 | 컨테이너 |
+|--------|---------|
+| 5680 | 5678 |
 
 ### paperclip
-> PaperclipAI  
-> 경로: `/mnt/e/Office_Automation/paperclipai/paperclip/`
+> 경로: `e:/Office_Automation/paperclipai/paperclip/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **0** | 0 |
-| **3100** | 3100 |
-| **5453** | 5432 |
+| 호스트 | 컨테이너 | 비고 |
+|--------|---------|------|
+| 3100 | 3100 | ⚠️ Win Hyper-V 3077–3176 |
+| 5453 | 5432 | |
 
 ### medi-audit-engine
-> 임상시험 Audit Trail + 계산식 버전 관리  
-> 경로: `/mnt/e/Office_Automation/idea-collection/projects/medi-audit-engine/`
+> 경로: `e:/Office_Automation/idea-collection/projects/medi-audit-engine/`
 
-| 호스트 포트 | 컨테이너 포트 | 서비스 |
-|------------|-------------|--------|
-| **5454** | 5432 | audit-postgres |
-| **8500** | 8000 | audit-api |
+| 호스트 | 컨테이너 | 서비스 |
+|--------|---------|--------|
+| 5454 | 5432 | audit-postgres |
+| 8500 | 8000 | audit-api |
 
 ### eyecare-platform
-> 안과병원 B2B + 안경점 Wellness 백엔드  
-> 경로: `/mnt/e/Office_Automation/idea-collection/projects/eyecare-platform/`  
-> 추가일: **2026-08-09**
+> 경로: `e:/Office_Automation/idea-collection/projects/eyecare-platform/`
 
-| 호스트 포트 | 컨테이너 포트 | 서비스 | 용도 |
-|------------|-------------|--------|------|
-| **8211** | 8000 | eyecare-api | 인증·조직/환자·스크리닝 API |
-| **8210** | 8000 | eyecare-ai-inference | retinal ONNX 추론 |
-| **5455** | 5432 | eyecare-postgres | 플랫폼 DB |
-| **6380** | 6379 | eyecare-redis | Celery/RQ 큐·캐시 |
+| 호스트 | 컨테이너 | 서비스 |
+|--------|---------|--------|
+| 8211 | 8000 | eyecare-api |
+| 8210 | 8000 | eyecare-ai-inference |
+| 5455 | 5432 | eyecare-postgres |
+| 6380 | 6379 | eyecare-redis |
 
 ### tacr-eval
-> TA CR 제안서 자동 평가 (Streamlit + Gemini) — SVG-Stock **8501** 충돌  
-> 경로: `/mnt/d/sangkny/work/doc/external_activity/TACR/SW/tacr-eval/`
+> 경로: `d:/sangkny/work/doc/external_activity/TACR/SW/tacr-eval/`
 
-| 호스트 포트 | 컨테이너 포트 |
-|------------|-------------|
-| **8501** ⚠️ | 8501 |
+| 호스트 | 컨테이너 | 비고 |
+|--------|---------|------|
+| **8501** | 8501 | ⚠️ SVG-Stock과 동시 실행 불가 |
 
 ### lookscan
-> AI 비전 헬스케어 매칭 (안경원·에스테틱·피부과 O2O, 3D/PBM)  
-> 경로: `/mnt/e/Office_Automation/LOOKSCAN/`  
-> 추가일: **2026-08-23**
+> 경로: `e:/Office_Automation/LOOKSCAN/`
 
-| 호스트 포트 | 컨테이너 포트 | 서비스 | 용도 |
-|------------|-------------|--------|------|
-| **8600** | 8000 | lookscan-api | FastAPI 백엔드 |
-| **5456** | 5432 | lookscan-postgres | 온톨로지 + 트랜잭션 DB |
+| 호스트 | 컨테이너 | 서비스 |
+|--------|---------|--------|
+| 8600 | 8000 | lookscan-api |
+| 5456 | 5432 | lookscan-postgres |
 
-> 예약(미구현): CV 추론 **8601**, Redis **6381** — docker-compose 반영 전까지 미사용
+> 예약(미구현): CV **8601**, Redis **6381**
 
 ---
 
 ## 동시 실행 가능 조합
 
-| 조합 | 가능 여부 | 비고 |
-|------|----------|------|
-| MEDI-IOT + SVG-New-Bot | ✅ 가능 | 포트 분리 |
-| MEDI-IOT + pronunciation | ✅ 가능 | Grafana 3030 / vLLM 8010 / Expo 8081 |
-| MEDI-IOT + lookscan | ✅ 가능 | 8600/5456 — MEDI-IOT 8000번대와 분리 |
-| eyecare-platform + lookscan | ✅ 가능 | 8210/8211/5455 vs 8600/5456 |
-| pronunciation + lookscan | ✅ 가능 | 5000/5173 vs 8600/5456 |
-| pronunciation + SVG-Stock | ✅ 가능 | vLLM 8010 (SVG-Stock 8000 분리) |
-| pronunciation smartphone + MEDI-IOT | ✅ 가능 | PWA :5173 + API :5000 (LAN) |
-| SVG-Stock + tacr-eval | ❌ 불가 | 둘 다 **8501** |
-| SVG-Stock + 다른 프로젝트 | ⚠️ 주의 | 80/9000/8000 점유 |
-| LM Studio + SVG-Stock | ⚠️ 주의 | LM Studio **1234** |
+| 조합 | 가능 | 비고 |
+|------|------|------|
+| MEDI-IOT + pronunciation | ✅ | Grafana **3200**, vLLM **8010** |
+| MEDI-IOT + lookscan | ✅ | 8600/5456 |
+| pronunciation + lookscan | ✅ | 5000/5173 vs 8600/5456 |
+| eyecare-platform + lookscan | ✅ | 821x vs 8600 |
+| pronunciation + SVG-Stock | ✅ | vLLM 8010 (SVG 8000 분리) |
+| SVG-Stock + tacr-eval | ❌ | **8501** 공유 |
+| SVG-Stock + 다른 프로젝트 | ⚠️ | 80/8000/9000 점유 |
+| paperclip + pronunciation Grafana | ✅ | 3100 vs **3200** (단, 3100은 Win 예약 구간일 수 있음) |
 
 ---
 
 ## 관리 명령어
 
-```bash
-# 스마트폰 LAN (pronunciation)
-powershell -File scripts/setup-smartphone-access.ps1 -OpenFirewall
-bash scripts/setup-smartphone-access.sh
+```powershell
+# pronunciation — Docker 재기동
+docker compose up -d --build
 
-# 점검
+# Grafana 포트 변경 시 .env
+# GRAFANA_PORT=3200
+
+# Windows 예약 포트 확인
+netsh interface ipv4 show excludedportrange protocol=tcp
+
+# 스마트폰 LAN
+powershell -File scripts/setup-smartphone-access.ps1 -OpenFirewall
 bash scripts/test-smartphone-access.sh
 bash scripts/test-phase11.sh
 ```
