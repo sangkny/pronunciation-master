@@ -25,6 +25,16 @@ jobs:
           --health-timeout 5s
           --health-retries 5
 
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
 
@@ -61,15 +71,23 @@ jobs:
           DB_USER: pronunciation
           DB_PASSWORD: ci_test_password
           JWT_SECRET: ci-test-jwt-secret-key-min-32-chars
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
         run: |
           npm start &
-          for i in $(seq 1 30); do
+          BACKEND_PID=$!
+          for i in $(seq 1 45); do
             if curl -sf http://localhost:5000/api/health > /dev/null; then
               echo "Backend ready"
-              break
+              exit 0
             fi
             sleep 2
           done
+          echo "Backend failed to become healthy in time"
+          kill "$BACKEND_PID" 2>/dev/null || true
+          exit 1
 
       - name: Run smoke tests
+        env:
+          API_URL: http://localhost:5000
         run: bash scripts/test-phase9.sh

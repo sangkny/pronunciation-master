@@ -12,8 +12,17 @@ let redisReady = false;
 
 export async function initRateLimitRedis() {
   try {
+    const connectTimeout = parseInt(process.env.REDIS_CONNECT_TIMEOUT_MS || '10000', 10);
     redisClient = createClient({
-      socket: { host: REDIS_HOST, port: REDIS_PORT },
+      socket: {
+        host: REDIS_HOST,
+        port: REDIS_PORT,
+        connectTimeout,
+        reconnectStrategy:
+          process.env.NODE_ENV === 'test'
+            ? () => false
+            : (retries) => Math.min(retries * 50, 2000),
+      },
       database: REDIS_DB,
     });
     redisClient.on('error', (err) => {
