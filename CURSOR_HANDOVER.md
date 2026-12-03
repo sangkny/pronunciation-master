@@ -18,7 +18,10 @@
 | **현재 Phase** | **Phase 11 — 모바일 앱 (Expo)** |
 | **진행 Part** | **11-6: Dev Build / 스토어 배포 준비** 🔶 |
 | **직전 완료** | Part 11-5 — FCM 푸시; Android Expo Go 1차 검증 (`8b323b7`) |
-| **Handover 커밋** | iOS Dev Build docs (`2d07ddd`); checkpoint publish pending push |
+| **Handover 커밋** | baseline `a41a4d6`; CI lockfile fix + Phase 11-6 evidence doc (pending publish) |
+| **CI** | Run `47070694486` failed: missing `package-lock.json` for `setup-node` cache — fixed locally |
+| **검증 (FIXTURE)** | `node scripts/test-analyze-native.mjs` — whisper-mock, ~38ms server latency |
+| **Android E2E** | **NOT_RUN** (Dev Client on device) — see `docs/PHASE11_6_VALIDATION.md` |
 | **다음 작업** | EAS Dev Build 실기기 E2E → Play/App 준비 — `docs/DEV_BUILD_ANDROID.md`, `docs/DEV_BUILD_IOS.md` |
 | **Astryx** | Web PWA: optional deferred — `docs/ASTRYX_UI_ADOPTION.md` |
 

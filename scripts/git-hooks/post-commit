@@ -1,0 +1,10 @@
+#!/bin/sh
+# Installed by scripts/install-git-hooks.ps1 (repo-local, not global config).
+set -e
+echo "📤 Pushing to origin/main via configured remote (prefer HTTPS pushURL)..."
+if git push origin main 2>/dev/null; then
+  echo "✅ GitHub 동기화 완료"
+else
+  echo "⚠️ Push 실패 — use: git push https://github.com/sangkny/pronunciation-master.git HEAD:main"
+  exit 0
+fi
