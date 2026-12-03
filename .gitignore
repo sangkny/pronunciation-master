@@ -9,7 +9,10 @@ mobile/node_modules/
 mobile/.expo/
 dist/
 build/
+# Lockfiles ignored by default; CI tracks backend + frontend.
 package-lock.json
+!backend/package-lock.json
+!frontend/package-lock.json
 yarn.lock
 
 # 로그
