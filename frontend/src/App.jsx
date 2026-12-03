@@ -13,6 +13,7 @@ import ProgressDashboard from './components/ProgressDashboard.jsx';
 import EnterprisePanel from './components/EnterprisePanel.jsx';
 import { useLanguage } from './hooks/useLanguage.js';
 import { getApiBaseUrl } from './config/apiBase.js';
+import BuildInfoBar from './components/BuildInfoBar.jsx';
 
 const DIFFICULTY_OPTIONS = [
   { id: 'beginner', label: 'Beginner', labelKo: '초급', desc: '기초 개념부터 차근차근', emoji: '🌱' },
@@ -1058,6 +1059,7 @@ export default function EnhancedPronunciationMasterApp() {
           <EnterprisePanel onBack={() => setAppState('home')} />
         )}
       </div>
+      <BuildInfoBar />
     </div>
   );
 }
