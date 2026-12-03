@@ -65,4 +65,6 @@ Continue with Expo Go / Dev Client on authorized device per dev guide when avail
 
 1. Physical Android E2E after Dev Client install (checklist in `DEV_BUILD_ANDROID.md`).
 2. Optional: start vLLM/Gemma for **REAL** native provider evidence (`SUBSTITUTES.yaml` swap).
-3. Re-run GitHub Actions once after lockfile commit; record new run ID + conclusion.
+3. CI after lockfile fix:
+   - `47090654695` / `47090665850` — **failure** at frontend `npm ci` (`onnxruntime-node` CUDA binary 404).
+   - Fix: `frontend/.npmrc` + `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` in workflow (next push).
