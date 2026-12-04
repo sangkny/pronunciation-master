@@ -1,72 +1,77 @@
 # Phase 11-6 — validation evidence (checkpoint)
 
-**Baseline:** `a41a4d6` → CI + lockfile fix (this document follows the next publish).  
+**Product baseline:** `3a6dc8d` → benchmark checkpoint (this doc updated on publish).  
+**Portfolio:** `PORTFOLIO-ARCH-2026-12-03.2` @ `sangkny/projects` `117d80d`.  
 **Host:** `MEDIIOT-SKLEE` (Windows + Docker Desktop).
 
 ## Evidence classes
 
 | Class | Meaning |
 |-------|---------|
-| **FIXTURE** | Synthetic WAV / API script, no human voice |
-| **EMULATOR** | Android emulator (not run this checkpoint) |
-| **PHYSICAL_DEVICE** | Authorized real phone + Dev Client |
-| **SIMULATED** | Whisper/mock or LokiJS when native stack unavailable |
+| **FIXTURE_SYNTHETIC_WAV** | Script-generated WAV (no human voice) |
+| **SIMULATED_WHISPER_MOCK** | `SUB-PM-001` — **not** accuracy ground truth |
+| **REAL_VLLM** | `provider: vllm-native` when host vLLM reachable |
+| **PHYSICAL_DEVICE** | Android Dev Client + mic |
+| **NOT_RUN** | Not executed |
 
-## A. CI root cause (run `47070694486`, job `144129041680`)
+Committed JSON: [evidence/phase11-6-benchmark-latest.json](./evidence/phase11-6-benchmark-latest.json).
 
-| Item | Detail |
-|------|--------|
-| **Failed step** | `actions/setup-node@v4` |
-| **Error** | `Some specified paths were not resolved, unable to cache dependencies.` |
-| **Cause** | `cache-dependency-path` listed `backend/package-lock.json` and `frontend/package-lock.json` but **files were not in the repository**. |
-| **Fix** | Commit lockfiles; CI uses `npm ci` on Node 20. |
+---
 
-## B. Backend & pronunciation analysis (local, FIXTURE)
+## Quantitative results (API, FIXTURE — 2026-12-04)
 
-| Check | Result | Notes |
-|-------|--------|-------|
-| `docker compose up -d` | **PASS** | `pronunciation-backend` on `:5000` |
-| `GET /api/health` | **PASS** | `database: true` |
-| `GET /api/audio/info` | **PASS** | `vllm.available: false`, `whisper.configured: false` → **SUB-PM-001 mock** |
-| `POST /api/audio/analyze-native` (0.2s silence WAV) | **PASS** | `provider: whisper-mock`, `latencyMs ~38`, RTT ~56ms |
-| Invalid base64 payload | **200** | Mock path accepts request; **not** accuracy validation |
-| Second word + `sessionId` | **PASS** | Repeatable; separate session field accepted |
+| Metric | Value |
+|--------|--------|
+| **vLLM available** | **false** (`:8010` / `:8000` unreachable) |
+| **Provider** | `whisper-mock` (all scenarios) |
+| **Server latency (ms)** | silence 26 · tone 76 · noise 39 |
+| **RTT (ms)** | silence 33 · tone 95 · noise 54 |
+| **Repeatability** (tone ×5) | p50 **71** · p95 **71** · provider stable ✓ |
+| **Feedback payload** | `analysisChars` ≈ **364** per scenario |
+| **Mock transcript** | always `"equipment"` (fixture word echo — **not** STT accuracy) |
 
-**Command:** `node scripts/test-analyze-native.mjs` (no consent required — synthetic audio).
+**Commands:**
 
-**Not run:** vLLM native scoring accuracy (no Gemma 4 endpoint on host). **Not fabricated.**
+```powershell
+docker compose up -d
+node scripts/test-pronunciation-benchmark.mjs --runs=5
+node scripts/test-mobile-recording-rules.mjs
+node scripts/test-analyze-native.mjs
+cd mobile; npx expo-doctor
+```
 
-## C. Android Dev Client / EAS
+---
+
+## Android Dev Client E2E
 
 | Step | Status |
 |------|--------|
-| Docs (`docs/DEV_BUILD_ANDROID.md`) | Ready on `main` |
-| EAS `development` APK on physical device | **NOT_RUN** (hardware / user keystore) |
-| Recording → upload → feedback on device | **NOT_RUN** |
+| Docs + EAS profiles | Ready |
+| `expo-doctor` | **17/17 pass** (2026-12-04) |
+| Recording → upload → AOMD on **physical device** | **NOT_RUN** — checklist in [DEV_BUILD_ANDROID.md](./DEV_BUILD_ANDROID.md) §5 |
+| Emulator mic | **NOT_RUN** (metering guard blocks silence — by design) |
 
-Continue with Expo Go / Dev Client on authorized device per dev guide when available.
+---
 
-## D. PWA
+## PWA / CI
 
 | Check | Result |
 |-------|--------|
-| `npm ci` + `npm run build` (`frontend/`) | **PASS** |
-| `BuildInfoBar` | Retained |
-| Astryx / `@mediiot/design-system` | **Deferred** (`docs/ASTRYX_UI_ADOPTION.md`) |
+| GitHub `CI` on `3a6dc8d` | Run `47125944573` **success** |
+| Design System / Astryx | **Deferred** |
 
-## E. Git push reliability
+---
 
-| Item | Detail |
-|------|--------|
-| `post-commit` hook | SSH `origin` → push fail; use repo-local HTTPS `pushurl` |
-| **Installer** | `scripts/install-git-hooks.ps1 -HttpsPush` (local `.git/config` only) |
+## Limitations (explicit)
+
+1. **Pronunciation accuracy** — not measured under mock; requires REAL vLLM or labeled speech fixtures + human review.
+2. **Invalid base64** — mock path may return **200** without `error` field (see `failureHandling` in JSON).
+3. **Parent registry** `published_checkpoint` still `a41a4d6` — report **DISC-PM-PORT-001** to portfolio owner.
+
+---
 
 ## Next
 
-1. Physical Android E2E after Dev Client install (checklist in `DEV_BUILD_ANDROID.md`).
-2. Optional: start vLLM/Gemma for **REAL** native provider evidence (`SUBSTITUTES.yaml` swap).
-3. CI timeline (GitHub Actions `CI` workflow on `main`):
-   - `47070694486` — **failure** missing `package-lock.json` for `setup-node` cache.
-   - `47090654695` / `47090665850` — **failure** frontend `onnxruntime-node` CUDA binary 404 → `frontend/.npmrc`.
-   - `47091100159` — **failure** smoke `test-phase9.sh` (backend never healthy; no Redis in job).
-   - **`47091537311`** — **success** @ `f2f0224` (lockfiles, npm ci, Redis service, strict health wait).
+1. Physical Dev Client E2E (user-authorized device, `EXPO_PUBLIC_API_URL`, `start-dev-client.ps1`).
+2. Start vLLM on host `:8010` and re-run benchmark to capture **REAL_VLLM** row.
+3. Optional: tighten analyze-native validation for corrupt WAV when `NODE_ENV=test`.

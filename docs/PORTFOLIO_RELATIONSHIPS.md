@@ -1,14 +1,16 @@
 # Portfolio relationships — Pronunciation Master (local view)
 
 **Canonical registry (do not fork):**  
-Repository `sangkny/projects` · Revision **`PORTFOLIO-ARCH-2026-12-03.1`** · SHA **`297920876882772beb6f08ce8f3e76b28566b489`**
+Repository `sangkny/projects` · Revision **`PORTFOLIO-ARCH-2026-12-03.2`** · SHA **`117d80d3337ebd450ccbf8d9a1ea05e200a71032`**
+
+Prior revision: `PORTFOLIO-ARCH-2026-12-03.1` @ `297920876`.
 
 | Parent document | Purpose |
 |-----------------|---------|
-| [PORTFOLIO-ARCHITECTURE.md](https://github.com/sangkny/projects/blob/297920876882772beb6f08ce8f3e76b28566b489/docs/PORTFOLIO-ARCHITECTURE.md) | 12-project map, XPN-001 summary |
-| [PROJECT-RELATIONSHIPS.yaml](https://github.com/sangkny/projects/blob/297920876882772beb6f08ce8f3e76b28566b489/docs/PROJECT-RELATIONSHIPS.yaml) | Machine registry |
-| [PLATFORM-ARCHITECTURE.md](https://github.com/sangkny/projects/blob/297920876882772beb6f08ce8f3e76b28566b489/docs/PLATFORM-ARCHITECTURE.md) | Parent compose / gitlink |
-| [CROSS-PROJECT-INTEGRATION.md](https://github.com/sangkny/projects/blob/297920876882772beb6f08ce8f3e76b28566b489/docs/CROSS-PROJECT-INTEGRATION.md) | Integration narratives |
+| [PORTFOLIO-ARCHITECTURE.md](https://github.com/sangkny/projects/blob/117d80d3337ebd450ccbf8d9a1ea05e200a71032/docs/PORTFOLIO-ARCHITECTURE.md) | 12-project map, XPN-001 summary |
+| [PROJECT-RELATIONSHIPS.yaml](https://github.com/sangkny/projects/blob/117d80d3337ebd450ccbf8d9a1ea05e200a71032/docs/PROJECT-RELATIONSHIPS.yaml) | Machine registry |
+| [PLATFORM-ARCHITECTURE.md](https://github.com/sangkny/projects/blob/117d80d3337ebd450ccbf8d9a1ea05e200a71032/docs/PLATFORM-ARCHITECTURE.md) | Parent compose / gitlink |
+| [CROSS-PROJECT-INTEGRATION.md](https://github.com/sangkny/projects/blob/117d80d3337ebd450ccbf8d9a1ea05e200a71032/docs/CROSS-PROJECT-INTEGRATION.md) | Integration narratives |
 
 This file is the **product-local index**: role, boundaries, verification, and discrepancies. Updates here do **not** modify the parent repo.
 
@@ -23,7 +25,7 @@ This file is the **product-local index**: role, boundaries, verification, and di
 | **role** | `independent_product` | Standalone compose; no parent submodule |
 | **relationship** | `rel-pron-indep` · **INDEPENDENT** · consumer `none` | **CONFIRMED** — no `projects` gitlink |
 | **change_notification** | `none` (portfolio default) | Product still follows **XPN-001** when *this* repo is provider of breaking APIs |
-| **published_checkpoint (parent)** | `a41a4d6` | **Stale** — see discrepancies below |
+| **published_checkpoint (parent)** | `a41a4d6` (registry `.2` unchanged) | **Stale** vs product tip — see **DISC-PM-PORT-001** |
 
 ---
 
@@ -96,4 +98,4 @@ Detail in [docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./agent/10_PRONUNCIAT
 | Runtime call to parent `:8090` gateway | **NOT PRESENT** |
 | Architecture diagram updated | [ARCHITECTURE.md](./ARCHITECTURE.md) |
 
-**Alignment revision (local):** `PORTFOLIO-ALIGN-2026-12-03` (references parent `PORTFOLIO-ARCH-2026-12-03.1`).
+**Alignment revision (local):** `PORTFOLIO-ALIGN-2026-12-04` (references parent `PORTFOLIO-ARCH-2026-12-03.2`).

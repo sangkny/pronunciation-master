@@ -54,7 +54,7 @@ Full fields: [SUBSTITUTES.yaml](./SUBSTITUTES.yaml).
 
 | Item | Value |
 |------|--------|
-| Parent registry | `sangkny/projects` **`PORTFOLIO-ARCH-2026-12-03.1`** (`297920876882772beb6f08ce8f3e76b28566b489`) |
+| Parent registry | `sangkny/projects` **`PORTFOLIO-ARCH-2026-12-03.2`** (`117d80d3337ebd450ccbf8d9a1ea05e200a71032`) |
 | This product | `#12 pronunciation-master` · **INDEPENDENT** · `language-product` |
 | Local index | [docs/PORTFOLIO_RELATIONSHIPS.md](../PORTFOLIO_RELATIONSHIPS.md) · [docs/ARCHITECTURE.md](../ARCHITECTURE.md) |
 

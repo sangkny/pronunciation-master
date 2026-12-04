@@ -64,7 +64,7 @@ flowchart LR
   PM x--x|no git submodule\nno nginx upstream| PORT
 ```
 
-Canonical portfolio diagrams: `https://github.com/sangkny/projects/blob/297920876882772beb6f08ce8f3e76b28566b489/docs/PORTFOLIO-ARCHITECTURE.md`.
+Canonical portfolio diagrams: `https://github.com/sangkny/projects/blob/117d80d3337ebd450ccbf8d9a1ea05e200a71032/docs/PORTFOLIO-ARCHITECTURE.md` (`PORTFOLIO-ARCH-2026-12-03.2`).
 
 ---
 

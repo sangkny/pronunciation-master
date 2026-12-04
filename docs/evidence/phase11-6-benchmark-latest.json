@@ -1,0 +1,68 @@
+{
+  "evidenceClass": "FIXTURE_SYNTHETIC_WAV",
+  "api": "http://127.0.0.1:5000",
+  "runs": 5,
+  "timestamp": "2026-12-04T14:54:03.088Z",
+  "subId": "SUB-PM-001",
+  "scenarios": [
+    {
+      "fixtureId": "silence-0.2s",
+      "status": 200,
+      "provider": "whisper-mock",
+      "inferenceClass": "SIMULATED_WHISPER_MOCK",
+      "serverLatencyMs": 26,
+      "rttMs": 33,
+      "fallback": true,
+      "transcript": "equipment",
+      "analysisChars": 364
+    },
+    {
+      "fixtureId": "tone-440Hz-0.5s",
+      "status": 200,
+      "provider": "whisper-mock",
+      "inferenceClass": "SIMULATED_WHISPER_MOCK",
+      "serverLatencyMs": 76,
+      "rttMs": 95,
+      "fallback": true,
+      "transcript": "equipment",
+      "analysisChars": 364
+    },
+    {
+      "fixtureId": "noise-0.3s",
+      "status": 200,
+      "provider": "whisper-mock",
+      "inferenceClass": "SIMULATED_WHISPER_MOCK",
+      "serverLatencyMs": 39,
+      "rttMs": 54,
+      "fallback": true,
+      "transcript": "equipment",
+      "analysisChars": 364
+    }
+  ],
+  "repeatability": {
+    "fixtureId": "tone-440Hz-repeat",
+    "n": 5,
+    "rttMs": {
+      "min": 61,
+      "p50": 71,
+      "p95": 71,
+      "max": 71
+    },
+    "providers": [
+      "whisper-mock"
+    ],
+    "providerStable": true
+  },
+  "vllm": {
+    "available": false,
+    "url": "http://host.docker.internal:8010/v1"
+  },
+  "physicalDevice": "NOT_RUN",
+  "emulator": "NOT_RUN",
+  "failureHandling": {
+    "invalidPayload": {
+      "status": 200,
+      "hasErrorField": false
+    }
+  }
+}

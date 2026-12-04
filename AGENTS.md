@@ -8,7 +8,7 @@ Cursor and automated agents **must** follow governance v5.0 in **`docs/agent/`**
 2. Read **[docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md](./docs/agent/10_PRONUNCIATION_MASTER_PROTOCOL.md)** (architecture + constraints).
 3. Use **[docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md](./docs/agent/02_COMMON_MASTER_AGENT_PROMPT.md)** for Goal/Task/Constraints/DoD task contracts.
 4. Consult **[docs/agent/SUBSTITUTES.yaml](./docs/agent/SUBSTITUTES.yaml)** before adding mocks or “wait for X”.
-5. Portfolio role (independent product): **[docs/PORTFOLIO_RELATIONSHIPS.md](./docs/PORTFOLIO_RELATIONSHIPS.md)** — canonical parent **`PORTFOLIO-ARCH-2026-12-03.1`**.
+5. Portfolio role (independent product): **[docs/PORTFOLIO_RELATIONSHIPS.md](./docs/PORTFOLIO_RELATIONSHIPS.md)** — canonical parent **`PORTFOLIO-ARCH-2026-12-03.2`**.
 
 ## XPN-001 (summary)
 
